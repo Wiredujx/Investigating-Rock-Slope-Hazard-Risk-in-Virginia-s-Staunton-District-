@@ -14,6 +14,16 @@ def importData():
     #print(rock_slopes.head(5).to_string())
     return rock_slopes
 
+
+def clastTypes(rock_slopes):
+    clast_types = rock_slopes[['Clast Type', 'Risk']]
+    
+    
+    
+    
+    return 0
+
+
 def ordinalRegression(rock_slopes):
     slopes = rock_slopes[['Height (ft)', 'Length (ft)', 'Slope (°)', 'Risk']]
     
