@@ -49,17 +49,16 @@ Table 1 — Snippet of rock slope data
 
 CHOSEN QUESTIONS 
 
-3. What clast types and sizes are most common in high-risk rock slope areas?  
+1. What clast types and sizes are most common in high-risk rock slope areas?  
 
 Trends may be identified between Clast Type, Clast Size, and qualitative Risk classifications to determine whether certain rock characteristics are
 more frequently associated with high-risk slopes. Variables of interest include Clast Type, Clast Size, and Risk. 
 
-4. How can a qualitative risk matrix be used to evaluate the relationship between probability, impact, and overall risk classification? 
+2. Is the size and angle of the rock slope related to risk? 
 
-A qualitative risk matrix can be developed using probability, impact, and risk variables to show how overall risk is assigned throughout 
-the dataset. Could help identify patterns in VDOT's risk classification process and provide additional context for the primary research questions. 
+A ordinal regression can but used to create a model of the various inputs (height, length, and angle of slope) in relation to risk.
 
-5. Is there a statistical association between county and rock slope risk classification? 
+3. Is there a statistical association between county and rock slope risk classification? 
 
 A chi-square test for independence can be performed using county and risk classifications to determine if the distribution of risk levels 
 differs significantly among counties. This analysis may help determine if differences in county-level risk concentrations are statistically 
@@ -69,7 +68,7 @@ meaningful rather than random variation.
 
 IMPLEMENTATION DETAILS
 
-Question 3: Clast Type Analysis 
+Question 1: Clast Type Analysis 
 
 Figure 1 is an example of how all the data on Risk and Clast types can be represented as a distribution of clast type to its risk factor. This will 
 allow us to find the clast types that are common in high-risk areas. Spheroidal is the most common type in high-risk areas, followed by Discoidal.
@@ -103,7 +102,7 @@ Expected Visualizations:
 
  
 
-Question 4: Qualitative Risk Matrix Analysis 
+Question 2: Qualitative Risk Matrix Analysis 
 
 Figure 2 provides a visual representation of the relationship between Probability and Impact classifications within the rock slope inventory.
 The matrix may help identify combinations that most frequently contribute to overall risk classifications and provide additional insight into
@@ -140,7 +139,7 @@ Expected Visualizations:
     Crosstab summary table 
 
 
-Question 5: County-Risk Association Analysis 
+Question 3: County-Risk Association Analysis 
 
 To determine if there is an association between county and rock-slope risk classification, a chi-squared test of independence was performed
 using Microsoft Excel. The null hypothesis (H₀) states that county and risk classification are independent while the alternative hypothesis
@@ -241,7 +240,7 @@ Visualization:
 
 RESULTS 
 
-Question 5:
+Question 3:
 
 <div align="center">
 Table 7 –Python Compiled Count of Risk per County (Observed Frequency)
