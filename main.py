@@ -4,6 +4,8 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 from scipy.stats import chi2_contingency, random_table
 
+from statsmodels.miscmodels.ordinal_model import OrderedModel
+
 alpha = 0.05
 
 def importData():
@@ -11,6 +13,50 @@ def importData():
     #print(rock_slopes.to_string())
     #print(rock_slopes.head(5).to_string())
     return rock_slopes
+
+def ordinalRegression(rock_slopes):
+    slopes = rock_slopes[['Height (ft)', 'Length (ft)', 'Slope (°)', 'Risk']]
+    
+    #clean data
+    #convert height, length, and slope columns to numerics
+    numeric_columns = ['Height (ft)', 'Length (ft)', 'Slope (°)']
+    
+    #all variables that are not numbers are converted to NaN
+    for col in numeric_columns:
+        slopes[col] = pd.to_numeric(slopes[col], errors='coerce')
+    
+    #correct accedental negative values
+    slopes['Slope (°)'] = slopes['Slope (°)'].abs()
+
+    #drops rows that contain a NaN
+    slopes = slopes.dropna()
+    
+    #define predictors for regression
+    risk_order = ['Low', 'Medium', 'High']
+
+    #removes rows that risk does not contain Low, Medium, or High
+    slopes = slopes[slopes['Risk'].isin(risk_order)]
+
+    #maps risk, Low to 0, Medium to 1, and High to 2 and stores as ints
+    y = slopes['Risk'].map({'Low':0, 'Medium':1, 'High':2}).astype(int)
+
+    #creates a dataframe containing floats of Height, Length, and Slope angle
+    x = slopes[numeric_columns].astype(float)
+
+    #z score, standardizes height, length, and slope angle 
+    # z = ((original measuement) - (mean of measuement))/(standard deviation)
+    x=(x-x.mean())/x.std()
+
+    #ordinal logistic regression
+    regression = OrderedModel(y,x,distr='logit')
+    
+    #best fits the results using Broyden–Fletcher–Goldfarb–Shanno
+    results = regression.fit(method='bfgs')
+    print(results.summary())
+    
+    return 0
+
+
 
 def chiSquared(rock_slopes):
 
@@ -172,6 +218,7 @@ def gui(residuals_df, simulated_chi2, chi2_observed, p):
 
 def main():
     rock_slopes = importData()
+    ordinalRegression(rock_slopes)
     chi_data = chiSquared(rock_slopes)
     monte_carlo_data = monteCarlo(chi_data[0])
     gui(chi_data[1], monte_carlo_data[0], monte_carlo_data[1], monte_carlo_data[2])
