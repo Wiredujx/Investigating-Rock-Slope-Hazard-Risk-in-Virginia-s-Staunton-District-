@@ -65,8 +65,10 @@ def ordinalRegression(rock_slopes):
     x = slopes[numeric_columns].astype(float)
 
     #z score, standardizes height, length, and slope angle 
-    # z = ((original measuement) - (mean of measuement))/(standard deviation)
-    x=(x-x.mean())/x.std()
+    #z = ((original measuement) - (mean of measuement))/(standard deviation)
+    means = x.mean()
+    stds = x.std()
+    x = (x - means) / stds
 
     #ordinal logistic regression
     regression = OrderedModel(y,x,distr='logit')
@@ -74,8 +76,85 @@ def ordinalRegression(rock_slopes):
     #best fits the results using Broyden–Fletcher–Goldfarb–Shanno
     results = regression.fit(method='bfgs')
     print(results.summary())
+
+    #gui move this to gui section
+    #rewrite to clean up
+
+
+    predictors = numeric_columns
+
+    colors = ['blue', 'orange', 'green']
+
+    risk_labels = ['Low Risk', 'Medium Risk', 'High Risk']
+
+    fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+
+    for ax, predictor in zip(axes, predictors):
+
+        # Use the central 90% of observed values
+        x_values = np.linspace(
+            slopes[predictor].quantile(0.05),
+            slopes[predictor].quantile(0.95),
+            150
+        )
+
+        # Hold other predictors at their means
+        prediction_data = pd.DataFrame({
+            col: np.repeat(means[col], len(x_values))
+            for col in predictors
+        })
+
+        # Vary the predictor
+        prediction_data[predictor] = x_values
+
+        # Standardize using original means and standard deviations
+        prediction_data = (
+            prediction_data - means
+        ) / stds
+
+        # Predict probabilities
+        probabilities = results.model.predict(
+            results.params,
+            exog=prediction_data
+        )
+
+        # Plot each category
+        for i in range(3):
+
+            ax.plot(
+                x_values,
+                probabilities[:, i],
+                color=colors[i],
+                linewidth=2.5,
+                label=risk_labels[i]
+            )
+
+        ax.set_title(predictor)
+        ax.set_xlabel(predictor)
+        ax.set_ylabel('Predicted Probability')
+
+        # Give the y-axis a little padding around the probabilities
+        ymin = probabilities.min()
+        ymax = probabilities.max()
+
+        padding = max((ymax - ymin) * 0.15, 0.005)
+
+        ax.set_ylim(
+            max(0, ymin - padding),
+            min(1, ymax + padding)
+        )
+
+        ax.grid(alpha=0.3)
+
+    axes[0].legend()
+
+    plt.suptitle('Predicted Probability of Risk Categories')
+
+    plt.tight_layout()
+    plt.show()
+
+    return results, slopes
     
-    return 0
 
 
 

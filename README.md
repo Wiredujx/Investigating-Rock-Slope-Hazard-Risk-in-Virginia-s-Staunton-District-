@@ -18,10 +18,10 @@ Dr. Mercy Adeyemi-Kayode
 
 INTRODUCTION 
 
-Rock slopes throughout the Staunton area can vary in size, composition, and geological characteristics. This results in different levels of rock fall risk. One method of improving safety would be to develop tools for identifying slops that pose a greater risk. By analyzing rock slope inventory data collected by the Virginia department of Transportation (VDOT), statistical methods can be used to investigate relationships between physical slope characteristics, location and assigned risk classifications.
+Rock slopes throughout the Staunton area can vary in size, composition, and geological characteristics. This results in different levels of rock fall risk. One method of improving safety would be to develop tools for identifying slopes that pose a greater risk. By analyzing rock slope inventory data collected by the Virginia department of Transportation (VDOT), statistical methods can be used to investigate relationships between physical slope characteristics, location and assigned risk classifications.
 
 
-The dataset is from the Virginia Department of Transportation (VDOT) Staunton District's maintenance and inventory records. The data was collected initially to inventory rock slopes within the VDOT's Staunton District. It was collected through means of field measurements and on-site observations by VDOT staff. Table 1 is a snippet of the dataset. It contains location identifiers, observed characteristics, and qualitative identifiers of risk (Probability, impact, and total risk).
+The dataset is from the VDOT Staunton District's maintenance and inventory records. The data was collected initially to inventory rock slopes within the VDOT's Staunton District. It was collected through means of field measurements and on-site observations by VDOT staff. Table 1 is a snippet of the dataset. It contains location identifiers, observed characteristics, and qualitative identifiers of risk (Probability, impact, and total risk).
 
 <div align="center">
 Table 1 — Snippet of rock slope data
@@ -78,9 +78,7 @@ Tools:
 
 Methods: 
 
-The dataset will be filtered to isolate high-risk rock slopes. Clast type and clast size frequencies will be calculated using Pandas and the max() 
-function where appropriate to identify the most common categories. Frequency distributions and contingency tables will be generated to determine 
-which rock characteristics occur most frequently in high-risk locations. 
+The dataset will be filtered to isolate high-risk rock slopes. Clast type and clast size frequencies will be calculated using Pandas and the max() function where appropriate to identify the most common categories. Frequency distributions and contingency tables will be generated to determine which rock characteristics occur most frequently in high-risk locations. 
 
 Expected Visualizations: 
 
@@ -89,41 +87,32 @@ Expected Visualizations:
 
  
 
-Question 2: Qualitative Risk Matrix Analysis 
+Question 2: Association between Risk, Slope angle, Height, and Length 
 
-Figure 2 provides a visual representation of the relationship between Probability and Impact classifications within the rock slope inventory.
-The matrix may help identify combinations that most frequently contribute to overall risk classifications and provide additional insight into
-the qualitative risk assessment process used throughout the dataset. 
-
-<p align="center">
-<img width="725" height="194" alt="image" src="https://github.com/user-attachments/assets/8bcfb501-e020-41c6-951b-b92c1bfb7e4b" /><br>
-<b>Figure 2: Qualitative Risk Matrix</b>
-</p>
+The objective of this analysis is to determine if the physical characteristics of the rock slopes are statistically associated with their risk clasifications. Because the dependent variable, risk, is made up of three ordered categories, Low, Medium, and High, a ordinal regression was chosen.
 
 Metrics: 
 
-    Frequency of probability classifications 
-    Frequency of impact classifications 
-    Frequency of probability-impact combinations 
-    Overall risk classifications 
+    Slope angle (degrees)
+    Slope Height (feet)
+    Slope Length (feet)
+    Overall risk classifications (Low, Medium, High)
+    Regression Coefficients
+    P-value
 
 Tools: 
 
     Pandas 
     NumPy 
-    Matplotlib 
-    Seaborn 
+    Statsmodels
 
 Methods: 
 
-A qualitative risk matrix will be developed using Probability, Impact, and Risk classifications from the dataset. Pandas will be used to
-generate a crosstab table showing the frequency of each Probability-Impact combination. The resulting matrix will be used to examine how
-combinations of probability and impact relate to overall risk classifications throughout the inventory. 
+ 
 
 Expected Visualizations: 
-
-    Risk matrix heatmap 
-    Crosstab summary table 
+    Probability Plot
+     
 
 
 Question 3: County-Risk Association Analysis 
@@ -144,8 +133,7 @@ association between county and risk classification.
 
  
 
-However, a limitation of the analysis is that approximately 27% of cells have an expected frequency below 5. With the chi-squared test, it is
-expected that at least 80% of the cells have a value of 5 or greater. With approximately 30% of the cells being below a count of 5, the results
+However, a limitation of the analysis is that approximately 27% of cells have an expected frequency below 5. With the chi-squared test, it is expected that at least 80% of the cells have a value of 5 or greater. With approximately 30% of the cells being below a count of 5, the results
 should be interpreted with caution. 
 
  
