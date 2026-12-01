@@ -16,13 +16,23 @@ def importData():
 
 
 def clastTypes(rock_slopes):
-    clast_types = rock_slopes[['Clast Type', 'Risk']]
-    
-    
-    
-    
-    return 0
+    commontype_high = pd.crosstab(rock_slopes["Risk"] == "High", rock_slopes["Clast Type"])
+    commontype_medium = pd.crosstab(rock_slopes["Risk"] == "Medium", rock_slopes["Clast Type"])
+    commontype_low = pd.crosstab(rock_slopes["Risk"] == "Low", rock_slopes["Clast Type"])
+    print(commontype_high)
+    print(commontype_medium)
+    print(commontype_low)
 
+    return commontype_high, commontype_medium, commontype_low
+
+
+
+def clastSizes(rock_slopes):
+    commonsize_high = pd.crosstab(rock_slopes["Risk"] == "High", rock_slopes["Clast Size (cy)"])
+    commonsize_medium = pd.crosstab(rock_slopes["Risk"] == "Medium", rock_slopes["Clast Size (cy)"])
+    commonsize_low = pd.crosstab(rock_slopes["Risk"] == "Low", rock_slopes["Clast Size (cy)"])
+
+    return commonsize_high, commonsize_medium, commonsize_low
 
 def ordinalRegression(rock_slopes):
     slopes = rock_slopes[['Height (ft)', 'Length (ft)', 'Slope (°)', 'Risk']]
