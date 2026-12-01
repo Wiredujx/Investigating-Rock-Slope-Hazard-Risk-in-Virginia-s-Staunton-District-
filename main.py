@@ -20,7 +20,6 @@ def clastTypes(rock_slopes):
     
     
     
-    
     return 0
 
 
