@@ -18,23 +18,10 @@ Dr. Mercy Adeyemi-Kayode
 
 INTRODUCTION 
 
-For Computational Methods in Engineering (ENGR 315) at James Madison University, a final culminating assignment towards the end of the semester was 
-assigned to every section of the course. The objective of the assignment is to explore a dataset of a chosen field of interest amongst self-organized 
-teams. Project Group 24 (Computational Masters) was organized to complete this task. The expected project deliverables are: (1) a final report, (2) 
-functional Visual Studio Code using Python, and (3) a final presentation with a demonstration. This document serves as a proposal for the following assignment.  
+Rock slopes throughout the Staunton area can vary in size, composition, and geological characteristics. This results in different levels of rock fall risk. One method of improving safety would be to develop tools for identifying slops that pose a greater risk. By analyzing rock slope inventory data collected by the Virginia department of Transportation (VDOT), statistical methods can be used to investigate relationships between physical slope characteristics, location and assigned risk classifications.
 
-The team has agreed to develop a program to analyze rock slope data. This area of interest could fall within Engineering Geology, Geotechnical Engineering, 
-Transportation/Infrastructure, and Environmental Engineering. As for the objectives of this assignment, the team intends to computationally analyze and 
-visualize existing rock slope risk data to identify patterns and relationships within the inventory. 
 
-The selected dataset (Rock_Slopes_Table-Rock_Slope_Data.csv) is from the Virginia Department of Transportation (VDOT) Staunton District's maintenance and inventory 
-records. The data was collected initially to inventory rock slopes within the VDOT's Staunton District. It was collected through means of field measurements and
-on-site observations by VDOT staff.   
-
-Relevant information from the dataset will be incorporated to analyze the qualitatively identified and classified rock slopes. The program will rank counties 
-with the highest-risk slopes, identify any variance of the measured properties of slopes in the dataset, and show use of location identifiers to compare 
-locations. The following table (Table 1) is a snippet of the following dataset. It contains location identifiers, observed characteristics, and qualitative 
-identifiers of risk (Probability, impact, and total risk).
+The dataset is from the Virginia Department of Transportation (VDOT) Staunton District's maintenance and inventory records. The data was collected initially to inventory rock slopes within the VDOT's Staunton District. It was collected through means of field measurements and on-site observations by VDOT staff. Table 1 is a snippet of the dataset. It contains location identifiers, observed characteristics, and qualitative identifiers of risk (Probability, impact, and total risk).
 
 <div align="center">
 Table 1 — Snippet of rock slope data
@@ -313,7 +300,7 @@ Figure 3 provides a visual representation of the accuracy and precision of the r
 The Monte Carlo Chi-square Null distribution is a visualization of the 100000 simulations under the null hypothesis, represented by the blue histogram. The Chi-square statistic is represented by the red dashed line. The Monte Carlo p-value is represented by the shaded red region. Approximately 1.69% (p-value 0.0169) of the simulations fall in the shaded red region, visualizing the 1.69% of the simulated chi-square statistics were equal to or greater than the observed statistic.
 
 <p align="center">
-<img width="1260" height="510" alt="image" src="results_for_question_5.png" /><br>
+<img width="1260" height="510" alt="image" src="results_for_question_3.png" /><br>
 <b>Figure 3: County vs. Risk Classification Pearson Residual Heatmap & Monte Carlo Chi-square Null Distribution</b>
 </p>
 
