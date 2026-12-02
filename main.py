@@ -16,15 +16,16 @@ def importData():
 
 
 def clastTypes(rock_slopes):
-    commontype_high = pd.crosstab(rock_slopes["Risk"] == "High", rock_slopes["Clast Type"])
-    commontype_medium = pd.crosstab(rock_slopes["Risk"] == "Medium", rock_slopes["Clast Type"])
-    commontype_low = pd.crosstab(rock_slopes["Risk"] == "Low", rock_slopes["Clast Type"])
-    print(commontype_high)
-    print(commontype_medium)
-    print(commontype_low)
+    types_result = rock_slopes.groupby('Risk').agg(common_type =("Clast Type", lambda x: x.mode()[0]))
+    print("Common Clast Types:")
+    print(types_result)
+    
+    return types_result
 
-    return commontype_high, commontype_medium, commontype_low
-
+#Revised method for common clast types and sizes based on risk
+def clastcomparison(rock_slopes):
+    sum = []
+    subset = rock_slopes[rock_slopes["Risk"] == risk]
 
 
 def clastSizes(rock_slopes):
