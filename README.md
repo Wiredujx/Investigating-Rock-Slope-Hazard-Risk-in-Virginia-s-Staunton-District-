@@ -224,6 +224,12 @@ RESULTS
 
 Question 2:
 
+<p align="center">
+<img width="1260" height="410" alt="image" src="results_for_question_2.png" /><br>
+<b>Figure 2: Predicted Probability of Risk Categories for Slope Height, Length, and Angle</b>
+</p>
+
+
 Question 3:
 
 <div align="center">
