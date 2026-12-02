@@ -134,22 +134,18 @@ $$
 E = \frac{\text{County Total} \times \text{Risk Total}}{\text{Grand Total}}
 $$
 
-Table 5 summarizes the chi-squared test results. The calculated chi-square statistic is 34.46, with a corresponding p-value of 0.0110. At a
+Table 3 summarizes the chi-squared test results. The calculated chi-square statistic is 34.46, with a corresponding p-value of 0.0110. At a
 significance level of 0.05, the p-value is sufficiently small to reject the null hypothesis. This suggests that there is a significant
 association between county and risk classification.  
 
- 
-
 However, a limitation of the analysis is that approximately 27% of cells have an expected frequency below 5. With the chi-squared test, it is expected that at least 80% of the cells have a value of 5 or greater. With approximately 30% of the cells being below a count of 5, the results
 should be interpreted with caution. 
-
- 
 
 A Monte Carlo simulation was also performed in excel. With 100,000 replicants, the Monte Carlo p-value was 0.010180. This was consistent with
 the chi-squared test, suggesting that there is an association between county and risk level. 
 
 <div align="center">
-Table 4 –Count of Risk per County (Observed Frequency) 
+Table 2 –Count of Risk per County (Observed Frequency) 
 
 | County     | High | Medium | Low | Total |
 | ---------- | ---- | ------ | --- | ----- |
@@ -167,7 +163,7 @@ Table 4 –Count of Risk per County (Observed Frequency)
 </div>
 
 <div align="center">
-Table 5 –Expected frequency 
+Table 3 –Expected frequency 
 
 | County     | High        | Medium      | Low         |
 | ---------- | ----------- | ----------- | ----------- |
@@ -184,7 +180,7 @@ Table 5 –Expected frequency
 </div>
 
 <div align="center">
-Table 6 –χ2 and p-value (Chi-Square Results) 
+Table 4 –χ2 and p-value (Chi-Square Results) 
 
 | CHI-SQ statistic | P-value    |
 | ---------------- | ---------- |
@@ -225,7 +221,7 @@ RESULTS
 Question 2:
 
 <div align="center">
-Table 7: Results of Ordinal Regression
+Table 5: Results of Ordinal Regression
 
 | Variable | Coefficient | Std. Error | z-value | P-value | 95% CI Lower | 95% CI Upper |
 |---|---:|---:|---:|---:|---:|---:|
@@ -236,9 +232,9 @@ Table 7: Results of Ordinal Regression
 | 1/2 (Threshold) | 0.7954 | 0.0832 | 9.5565 | 0.0000 | 0.6322 | 0.9585|
 </div>
 
-Table 7 sumarizes the results of the ordinal regression of slope height, length, and angle to the risk classification. The p-value for all independent variables are significantly smaller than 0.05, implying that there is a significant corrolation between these variables and the risk classifications. Thus, the null hypotheses is rejected.
+Table 5 sumarizes the results of the ordinal regression of slope height, length, and angle to the risk classification. The p-value for all independent variables are significantly smaller than 0.05, implying that there is a significant statitical association between these variables and the risk classifications. Thus, the null hypotheses is rejected.
 
-The Coefficients are positive, meaning that as the slope height, length or angle increases, the odds of them being classified in a higher risk category also increases. The coefficient for height is over double the size of either length or angle, implying that it has a stronger estimated association with a more dangerous risk classification than lenth or angle.
+The positive coefficients indicate that greater slope height, length, and angle are associated with higher odds of a slope being classified into a higher risk category, holding the other predictors constant. Because the independent variables were standardized, height stands out for having a much larger coefficient suggesting that is has the strongest extimated association with risk classification among the three physical characteristics.
 
 
 
@@ -251,7 +247,7 @@ The Coefficients are positive, meaning that as the slope height, length or angle
 Question 3:
 
 <div align="center">
-Table 7 –Python Compiled Count of Risk per County (Observed Frequency)
+Table 6 –Python Compiled Count of Risk per County (Observed Frequency)
 
 |County     |Low | Medium | High |   
 |-----------|----|--------|------|             
@@ -272,12 +268,10 @@ Table 7 –Python Compiled Count of Risk per County (Observed Frequency)
 - P-value: 0.01801547973991742  
 - Degrees of freedom: 20  
 
-Table 8 summarizes the chi-squared test results from the python script. The calculated chi-square statistic is 34.46, with a 
-corresponding p-value of 0.0180. At a significance level of 0.05, the p-value is sufficiently small to reject the null hypothesis. 
-This suggests that there is a significant association between county and risk classification.  
+Table 7 summarizes the chi-squared test results from the python script. The calculated chi-square statistic is 35.41, with a corresponding p-value of 0.0180. At a significance level of 0.05, the p-value is sufficiently small to reject the null hypothesis. This suggests that there is a significant statistical association between county and risk classification. The results from using python to calulate the chi-square statistic and p-value differ from using excel. The Excel analysis reports χ² = 34.46 and p = 0.0110, while the Python analysis reports χ² = 35.41 and p = 0.0180. This is due to adding Clark county to the dataset.
               
 <div align="center">
-Table 8 –Python Compiled Expected Frequency 
+Table 7 –Python Compiled Expected Frequency 
 
 |County     | Low   |  Medium | High |
 |-----------|-------|---------|------|               
@@ -297,17 +291,13 @@ Table 8 –Python Compiled Expected Frequency
 - Bins with expected count < 5: 12  
 - Percentage of bins with expected count < 5: 36.36363636363637  
 
-However, a limitation of the analysis is that approximately 36% of cells have an expected frequency below 5. With the chi-squared test, it is
-expected that at least 80% of the cells have a value of 5 or greater. With 36% of the cells being below a count of 5, the results
-should be interpreted with caution.
+However, a limitation of the analysis is that approximately 36% of cells have an expected frequency below 5. With the chi-squared test, it is expected that at least 80% of the cells have a value of 5 or greater. With 36% of the cells being below a count of 5, the results should be interpreted with caution.
 
 - Null hypothesis: There is not an association between county and risk classification.
 - Alternative hypothesis: There is an association between county and risk classification.
 - Chi2 result: the p-value is less than alpha, reject the null hypothosis.
 
-
-A Monte Carlo simulation was also performed in excel. With 100,000 replicants, the Monte Carlo p-value was 0.0169. This was consistent with
-the chi-squared test, suggesting that there is an association between county and risk level. 
+Because approximately 36% of the cells have expected frequencies below five, the core assumptions of the chi-square test are not satisfied. A Monte Carlo simulation was performed as an aditional method for evaluating association. With 100,000 replicants, the Monte Carlo p-value was 0.0169. This was consistent withthe chi-squared test, suggesting that there is an association between county and risk level. 
 
 - Observed chi2:  35.41223593395713  
 - Number of simulations:  100000  
