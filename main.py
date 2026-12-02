@@ -14,6 +14,7 @@ def importData():
     #print(rock_slopes.head(5).to_string())
     return rock_slopes
 
+#Solving Question 1:
 
 def clastTypes(rock_slopes):
     types_result = rock_slopes.groupby('Risk').agg(common_type =("Clast Type", lambda x: x.mode()[0]))
@@ -21,20 +22,35 @@ def clastTypes(rock_slopes):
     print(types_result)
     
     return types_result
+rock_slopes = importData()
+clastTypes(rock_slopes)
 
+<<<<<<< HEAD
 #Revised method for common clast types and sizes based on risk
 def clastcomparison(rock_slopes):
     sum = []
     subset = rock_slopes[rock_slopes["Risk"] == risk]
 
+=======
+#space for coherency
+print()
+>>>>>>> c13c13b (Revised common types and sizes table)
 
 def clastSizes(rock_slopes):
-    commonsize_high = pd.crosstab(rock_slopes["Risk"] == "High", rock_slopes["Clast Size (cy)"])
-    commonsize_medium = pd.crosstab(rock_slopes["Risk"] == "Medium", rock_slopes["Clast Size (cy)"])
-    commonsize_low = pd.crosstab(rock_slopes["Risk"] == "Low", rock_slopes["Clast Size (cy)"])
+    size_result = rock_slopes.groupby('Risk').agg(common_size = ("Clast Size (cy)", lambda x: x.dropna().mode().iloc[0] if not x.dropna().mode().empty else None))
+    print("Common Clast Sizes")
+    print(size_result)
 
-    return commonsize_high, commonsize_medium, commonsize_low
+    return size_result
+rock_slopes = importData()
+clastSizes(rock_slopes)
 
+<<<<<<< HEAD
+=======
+#space for coherency
+print()
+
+>>>>>>> c13c13b (Revised common types and sizes table)
 
 def ordinalRegression(rock_slopes):
     slopes = rock_slopes[['Height (ft)', 'Length (ft)', 'Slope (°)', 'Risk']]
