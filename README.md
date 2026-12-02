@@ -218,7 +218,14 @@ Visualization:
 
 RESULTS 
 Question 1:
- 
+<div align ="center">
+Common Clast Types Based on Risk
+|Risk Type| Common Type
+|---|----|
+|High Risk| Spheroidal
+|Medium Risk| Spheroidal
+|Low Risk| Spheroidal
+
 Question 2:
 
 <div align="center">
