@@ -224,9 +224,27 @@ RESULTS
 
 Question 2:
 
+<div align="center">
+Table 7: Results of Ordinal Regression
+
+| Variable | Coefficient | Std. Error | z-value | P-value | 95% CI Lower | 95% CI Upper |
+|---|---:|---:|---:|---:|---:|---:|
+| Height (ft) | 0.8726 | 0.1355 | 6.4410 | 1.18701 × 10⁻¹⁰ | 0.6071 | 1.1381 |
+| Length (ft) | 0.2745 | 0.1068 | 2.5691 | 0.0102 | 0.0651 | 0.4839 |
+| Slope (°) | 0.3145 | 0.1138 | 2.7631 | 0.0057 | 0.0914 | 0.5376 |
+| 0/1 (Threshold) | -0.1967 | 0.1200 | -1.6399 | 0.1010 | -0.4319 | 0.0384 |
+| 1/2 (Threshold) | 0.7954 | 0.0832 | 9.5565 | 0.0000 | 0.6322 | 0.9585|
+</div>
+
+Table 7 sumarizes the results of the ordinal regression of slope height, length, and angle to the risk classification. The p-value for all independent variables are significantly smaller than 0.05, implying that there is a significant corrolation between these variables and the risk classifications. Thus, the null hypotheses is rejected.
+
+The Coefficients are positive, meaning that as the slope height, length or angle increases, the odds of them being classified in a higher risk category also increases. The coefficient for height is over double the size of either length or angle, implying that it has a stronger estimated association with a more dangerous risk classification than lenth or angle.
+
+
+
 <p align="center">
 <img width="1260" height="410" alt="image" src="results_for_question_2.png" /><br>
-<b>Figure 2: Predicted Probability of Risk Categories for Slope Height, Length, and Angle</b>
+<b>Figure 2: Predicted Probability of Risk Categories for SlopeHeight, Length, and Angle</b>
 </p>
 
 
@@ -283,9 +301,9 @@ However, a limitation of the analysis is that approximately 36% of cells have an
 expected that at least 80% of the cells have a value of 5 or greater. With 36% of the cells being below a count of 5, the results
 should be interpreted with caution.
 
-Null hypothesis: There is not an association between county and risk classification.
-Alternative hypothesis: There is an association between county and risk classification.
-Chi2 result: the p-value is less than alpha, reject the null hypothosis.
+- Null hypothesis: There is not an association between county and risk classification.
+- Alternative hypothesis: There is an association between county and risk classification.
+- Chi2 result: the p-value is less than alpha, reject the null hypothosis.
 
 
 A Monte Carlo simulation was also performed in excel. With 100,000 replicants, the Monte Carlo p-value was 0.0169. This was consistent with

@@ -76,7 +76,20 @@ def ordinalRegression(rock_slopes):
     
     #best fits the results using Broyden–Fletcher–Goldfarb–Shanno
     results = regression.fit(method='bfgs')
-    print(results.summary())
+
+    #need to increase precision as the standard output is only accurate to 
+    #three decimal places.
+    regression_table = pd.DataFrame({
+    'Coefficient': results.params,
+    'Std. Error': results.bse,
+    'z-value': results.tvalues,
+    'P-value': results.pvalues,
+    '95% CI Lower': results.conf_int()[0],
+    '95% CI Upper': results.conf_int()[1]
+    })
+
+    print(regression_table.to_string(float_format=lambda x: f'{x:.6f}'))
+
 
     return numeric_columns, means, stds, slopes, results
 
