@@ -22,19 +22,7 @@ def clastTypes(rock_slopes):
     print(types_result)
     
     return types_result
-rock_slopes = importData()
-clastTypes(rock_slopes)
 
-<<<<<<< HEAD
-#Revised method for common clast types and sizes based on risk
-def clastcomparison(rock_slopes):
-    sum = []
-    subset = rock_slopes[rock_slopes["Risk"] == risk]
-
-=======
-#space for coherency
-print()
->>>>>>> c13c13b (Revised common types and sizes table)
 
 def clastSizes(rock_slopes):
     size_result = rock_slopes.groupby('Risk').agg(common_size = ("Clast Size (cy)", lambda x: x.dropna().mode().iloc[0] if not x.dropna().mode().empty else None))
@@ -42,15 +30,7 @@ def clastSizes(rock_slopes):
     print(size_result)
 
     return size_result
-rock_slopes = importData()
-clastSizes(rock_slopes)
 
-<<<<<<< HEAD
-=======
-#space for coherency
-print()
-
->>>>>>> c13c13b (Revised common types and sizes table)
 
 def ordinalRegression(rock_slopes):
     slopes = rock_slopes[['Height (ft)', 'Length (ft)', 'Slope (°)', 'Risk']]
@@ -347,6 +327,8 @@ def gui(residuals_df, simulated_chi2, chi2_observed, monte_p, ordinal_predictors
 
 def main():
     rock_slopes = importData()
+    clastTypes(rock_slopes)
+    clastSizes(rock_slopes)
     ordinal_data = ordinalRegression(rock_slopes)
     chi_data = chiSquared(rock_slopes)
     monte_carlo_data = monteCarlo(chi_data[0])
