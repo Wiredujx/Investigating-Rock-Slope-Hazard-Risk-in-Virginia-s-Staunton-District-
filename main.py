@@ -77,6 +77,7 @@ def ordinalRegression(rock_slopes):
     results = regression.fit(method='bfgs')
     print(results.summary())
 
+    return numeric_columns, means, stds, slopes, results
     #gui move this to gui section
     #rewrite to clean up
 
@@ -253,9 +254,13 @@ def monteCarlo(risk_summary):
     
     return simulated_chi2, chi2_observed, p
 
-def gui(residuals_df, simulated_chi2, chi2_observed, monte_p):
+def gui(residuals_df, simulated_chi2, chi2_observed, monte_p, ordinal_predictors, ordinal_means, ordinal_stds, ordinal_slopes, ordinal_results):
 
-    fig, axes = plt.subplots(1,2,figsize=(17,7))
+    #-----------------------------
+    # CHI-SQUARE AND MONTE CARLO
+    #-----------------------------
+
+    chi_fig, chi_axes = plt.subplots(1,2,figsize=(17,7))
 
     #residuals heatmap
     sns.heatmap(
@@ -266,16 +271,16 @@ def gui(residuals_df, simulated_chi2, chi2_observed, monte_p):
     center=0,
     linewidths=0.5,
     cbar_kws={"label": "Pearson Residual"},
-    ax=axes[0]
+    ax=chi_axes[0]
     )
 
-    axes[0].set_title("County vs. Risk Classification\nPearson Residual Heatmap")
-    axes[0].set_xlabel("Risk Classification")
-    axes[0].set_ylabel("County")
+    chi_axes[0].set_title("County vs. Risk Classification\nPearson Residual Heatmap")
+    chi_axes[0].set_xlabel("Risk Classification")
+    chi_axes[0].set_ylabel("County")
 
     #Monte carlo distribution
 
-    axes[1].hist(
+    chi_axes[1].hist(
         simulated_chi2,
         bins=60,
         density=True,
@@ -285,7 +290,7 @@ def gui(residuals_df, simulated_chi2, chi2_observed, monte_p):
     )
 
     # Observed chi-square statistic
-    axes[1].axvline(
+    chi_axes[1].axvline(
         chi2_observed,
         color="red",
         linestyle="--",
@@ -294,7 +299,7 @@ def gui(residuals_df, simulated_chi2, chi2_observed, monte_p):
     )
 
     # Shade the right tail
-    axes[1].axvspan(
+    chi_axes[1].axvspan(
         chi2_observed,
         max(simulated_chi2),
         color="red",
@@ -303,25 +308,98 @@ def gui(residuals_df, simulated_chi2, chi2_observed, monte_p):
     )
 
 
-    axes[1].set_title("Monte Carlo Chi-square Null Distribution")
-    axes[1].set_xlabel("Simulated Chi-square Statistics")
-    axes[1].set_ylabel("Probability Density")
-    axes[1].legend()
+    chi_axes[1].set_title("Monte Carlo Chi-square Null Distribution")
+    chi_axes[1].set_xlabel("Simulated Chi-square Statistics")
+    chi_axes[1].set_ylabel("Probability Density")
+    chi_axes[1].legend()
 
     # Adjust spacing
-    plt.tight_layout()
+    chi_fig.tight_layout()
 
-    # Display both plots together
+    #-------------------------------------
+    #ORDINAL REGRESSION PREDICTIONS GRAPH
+    #-------------------------------------
+
+    colors = ['blue', 'orange', 'green']
+
+    risk_labels = ['Low Risk', 'Medium Risk', 'High Risk']
+
+    ordinal_fig, ordinal_axes = plt.subplots(1, 3, figsize=(18, 5))
+
+    for ax, predictor in zip(ordinal_axes, ordinal_predictors):
+
+        # Use the central 90% of observed values
+        x_values = np.linspace(
+            ordinal_slopes[predictor].quantile(0.05),
+            ordinal_slopes[predictor].quantile(0.95),
+            150
+        )
+
+        # Hold other predictors at their means
+        prediction_data = pd.DataFrame({
+            col: np.repeat(ordinal_means[col], len(x_values))
+            for col in ordinal_predictors
+        })
+
+        # Vary the predictor
+        prediction_data[predictor] = x_values
+
+        # Standardize using original means and standard deviations
+        prediction_data = (
+            prediction_data - ordinal_means
+        ) / ordinal_stds
+
+        # Predict probabilities
+        probabilities = ordinal_results.model.predict(
+            ordinal_results.params,
+            exog=prediction_data
+        )
+
+        # Plot each category
+        for i in range(3):
+
+            ax.plot(
+                x_values,
+                probabilities[:, i],
+                color=colors[i],
+                linewidth=2.5,
+                label=risk_labels[i]
+            )
+
+        ax.set_title(predictor)
+        ax.set_xlabel(predictor)
+        ax.set_ylabel('Predicted Probability')
+
+        # Give the y-axis a little padding around the probabilities
+        ymin = probabilities.min()
+        ymax = probabilities.max()
+
+        padding = max((ymax - ymin) * 0.15, 0.005)
+
+        ax.set_ylim(
+            max(0, ymin - padding),
+            min(1, ymax + padding)
+        )
+
+        ax.grid(alpha=0.3)
+
+    ordinal_axes[0].legend()
+
+    plt.suptitle('Predicted Probability of Risk Categories')
+
+    ordinal_fig.tight_layout()
+
+    # Display all plots
     plt.show()
     
     return
 
 def main():
     rock_slopes = importData()
-    ordinalRegression(rock_slopes)
+    ordinal_data = ordinalRegression(rock_slopes)
     chi_data = chiSquared(rock_slopes)
     monte_carlo_data = monteCarlo(chi_data[0])
-    gui(chi_data[1], monte_carlo_data[0], monte_carlo_data[1], monte_carlo_data[2])
+    gui(chi_data[1], monte_carlo_data[0], monte_carlo_data[1], monte_carlo_data[2], ordinal_data[0], ordinal_data[1], ordinal_data[2], ordinal_data[3], ordinal_data[4])
 
 if __name__ == "__main__":
     main()
