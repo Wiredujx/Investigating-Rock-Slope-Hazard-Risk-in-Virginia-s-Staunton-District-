@@ -19,7 +19,7 @@ def importData():
 def clastTypes(rock_slopes):
     types_result = rock_slopes.groupby('Risk').agg(common_type =("Clast Type", lambda x: x.mode()[0]))
     print("Common Clast Types:")
-    print(types_result)
+    print(types_result, '\n')
     
     return types_result
 
@@ -27,7 +27,7 @@ def clastTypes(rock_slopes):
 def clastSizes(rock_slopes):
     size_result = rock_slopes.groupby('Risk').agg(common_size = ("Clast Size (cy)", lambda x: x.dropna().mode().iloc[0] if not x.dropna().mode().empty else None))
     print("Common Clast Sizes")
-    print(size_result)
+    print(size_result, '\n')
 
     return size_result
 
