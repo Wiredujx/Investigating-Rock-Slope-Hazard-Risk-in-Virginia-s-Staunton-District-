@@ -89,7 +89,9 @@ Expected Visualizations:
 
 Question 2: Association between Risk, Slope angle, Height, and Length 
 
-The objective of this analysis is to determine if the physical characteristics of the rock slopes are statistically associated with their risk clasifications. Because the dependent variable, risk, is made up of three ordered categories, Low, Medium, and High, a ordinal regression was chosen.
+The objective of this analysis is to determine if the physical characteristics of the rock slopes are statistically associated with their risk clasifications. Because the dependent variable, risk, is made up of three ordered categories, Low, Medium, and High, a ordinal regression was chosen. This allows for the estimation of which independent variable, slope height, slope length, or slope angle, has a stronger relationship with risk.
+
+The null hypothesis (H₀) states that slope height, slope length, and slope angle have no statistically significant association with rock slope risk classification. The alternative hypothesis (Hₐ) states that at least one of these physical characteristics has a statistically significant association with risk classification.
 
 Metrics: 
 
@@ -107,8 +109,13 @@ Tools:
     Statsmodels
 
 Methods: 
+In order to use a ordinal regression, the dependent variable classification must be converted to ordered numerical categories. The representations will be Low : 0, Medium : 1, and High : 2.
 
- 
+As the slope height, length, and angle data has widely different scales, they are standardized using the z-score algorithm:
+
+ $$z = \frac{x - \mu}{\sigma}$$
+
+This allows for the regression coefficients to be more easily compared. The OrderedModel function can then be used to construct the ordinal regression model. The resulting summary will provide p-values and coefficients for each independent variable.
 
 Expected Visualizations: 
     Probability Plot
@@ -214,6 +221,8 @@ Visualization:
 
 
 RESULTS 
+
+Question 2:
 
 Question 3:
 

@@ -253,7 +253,7 @@ def monteCarlo(risk_summary):
     
     return simulated_chi2, chi2_observed, p
 
-def gui(residuals_df, simulated_chi2, chi2_observed, p):
+def gui(residuals_df, simulated_chi2, chi2_observed, monte_p):
 
     fig, axes = plt.subplots(1,2,figsize=(17,7))
 
@@ -299,7 +299,7 @@ def gui(residuals_df, simulated_chi2, chi2_observed, p):
         max(simulated_chi2),
         color="red",
         alpha=0.2,
-        label=f"Monte Carlo p-value = {p:.4f}"
+        label=f"Monte Carlo p-value = {monte_p:.4f}"
     )
 
 
