@@ -31,7 +31,26 @@ def clastSizes(rock_slopes):
 
     return size_result
 
+"""
+ordinalRegression
 
+Takes height, length and slope angle data, sanatizes it, then nomalizes each category. Converts each
+risk category: Low, Medium, and High to an ordinal: 0, 1 and 2 respectively. The Ordinal regresion is then calculated 
+using the normalized height, length, and angle data as the independents and the ordinals of the risk categories as the 
+dependents. The resulting regression is fitted using the Broyden–Fletcher–Goldfarb–Shanno method. Results are outputed 
+to console and returned to be used in a predicted probabilities plot.
+
+
+Parameters:
+rock_slopes: PANDAS dataframe containing data from the VDOT dataset on slopes
+
+returns:
+numeric_columns: PANDAS dataframe containing height, length, and slope angles data as numerics
+means: PANDAS dataframe containing means of height, length and slope angles
+stds: PANDAS dataframe containing standard deviations of height, length and slope angles
+slopes: PANDAS dataframe containing sanatized height, length, slope angles, and risk categories as strings
+results: PANDAS dataframe containing results from ordinal regression
+"""
 def ordinalRegression(rock_slopes):
     slopes = rock_slopes[['Height (ft)', 'Length (ft)', 'Slope (°)', 'Risk']]
     
@@ -67,6 +86,7 @@ def ordinalRegression(rock_slopes):
     stds = x.std()
     x = (x - means) / stds
 
+    print("Ordinal regression results\n")
     #ordinal logistic regression
     regression = OrderedModel(y,x,distr='logit')
     
@@ -84,12 +104,47 @@ def ordinalRegression(rock_slopes):
     '95% CI Upper': results.conf_int()[1]
     })
 
-    print(regression_table.to_string(float_format=lambda x: f'{x:.6f}'))
+    print("\n",regression_table.to_string(float_format=lambda x: f'{x:.6f}'))
+
+    print("\nThe null hypothesis (H₀) states that slope height, slope length, and slope angle have no " \
+    "statistically significant association with rock slope risk classification.")
+    print("The alternative hypothesis (Hₐ) states that at least one of these physical characteristics" \
+    " has a statistically significant association with risk classification.")
+
+    if (regression_table["P-value"]["Height (ft)"] < alpha):
+        print("\nOrdinal Regression Height result: the p-value is less than alpha, reject the null hypothosis.")
+    else:
+        print("\nOrdinal Regression Height result: the p-value is greater than alpha, fail to reject the null hypothesis.\n")
+
+    if (regression_table["P-value"]["Length (ft)"] < alpha):
+        print("\nOrdinal Regression Length result: the p-value is less than alpha, reject the null hypothosis.")
+    else:
+        print("\nOrdinal Regression Length result: the p-value is greater than alpha, fail to reject the null hypothesis.\n")
+
+    if (regression_table["P-value"]["Slope (°)"] < alpha):
+        print("\nOrdinal Regression Slope Angle result: the p-value is less than alpha, reject the null hypothosis.")
+    else:
+        print("\nOrdinal Regression Slope Angle result: the p-value is greater than alpha, fail to reject the null hypothesis.\n")
+
+
 
 
     return numeric_columns, means, stds, slopes, results
 
+"""
+chiSquared 
 
+Tallies the Low, Medium, and High risk categories per county and generates the chi-square statistic,
+p-value, and degrees of freedom. It outputs this information to console and returns the risk count by
+county table and residuals for use in the monte carlo estimation and rendering the heatmap.
+
+Parameters:
+rock_slopes: PANDAS dataframe containing data from the VDOT dataset on slopes
+
+returns:
+risk_summary: dataframe containing risk count by county
+residuals_df: dataframe containing the residuals (differences between observed and estimated values)
+"""
 def chiSquared(rock_slopes):
 
     risk_summary = (
@@ -109,7 +164,8 @@ def chiSquared(rock_slopes):
     "Medium": "Medium",
     "High": "High"
     })
-    print(risk_summary)
+    print("\n", "Chi-Square results")
+    print(risk_summary, "\n")
 
 
     #chi2 test of independence 
@@ -124,7 +180,8 @@ def chiSquared(rock_slopes):
         columns=risk_summary.columns
         )
 
-    print(expected_df.round(2))
+    print("Expected Frequencies")
+    print(expected_df.round(2), "\n")
 
     #bins with count less than 5
     bins_five = (expected < 5).sum()
@@ -135,7 +192,7 @@ def chiSquared(rock_slopes):
 
     if(bins_five_percent > 30):
         print("The number of bins that contain a number less then 5 is more than 30%, interpret results with caution.")
-        print("Use another statistical tool to reenforce results.")
+        print("Use another statistical tool to reenforce results.", "\n")
 
     
     #hypothesis
@@ -152,6 +209,19 @@ def chiSquared(rock_slopes):
 
     return risk_summary, residuals_df
 
+"""
+monteCarlo
+
+
+
+Parameters:
+risk_summary: PANDAS dataframe containing results from chi-squared calculation
+
+returns:
+simulated_chi2: 
+chi2_observed: 
+p_value: Float containing p-value from monte carlo calculation
+"""
 def monteCarlo(risk_summary):
     n_simulations = 100000
     rng = np.random.default_rng(42)
@@ -167,23 +237,23 @@ def monteCarlo(risk_summary):
 
     simulated_chi2=np.sum((simulated_tables - expected)**2/expected, axis=(1,2))
 
-    p = (1+np.sum(simulated_chi2 >= chi2_observed))/(n_simulations+1)
+    p_value = (1+np.sum(simulated_chi2 >= chi2_observed))/(n_simulations+1)
 
     print("\n\n\n Monte Carlo test. \n\n")
     print("Observed chi2: ", chi2_observed)
     print("number of simulations: ", n_simulations)
-    print("monte carlo p-vaule: ", p)
+    print("monte carlo p-vaule: ", p_value)
 
     #hypothesis
     print("Null hypothesis: There is not an association between county and risk classification.")
     print("Alternative hypothesis: There is an association between county and risk classification.")
-    if (p < alpha):
+    if (p_value < alpha):
         print("\nChi2 result: the p-value is less than alpha, reject the null hypothosis.")
     else:
         print("\nChi2 result: the p-value is greater than alpha, fail to reject the null hypothesis.\n")
     
     
-    return simulated_chi2, chi2_observed, p
+    return simulated_chi2, chi2_observed, p_value
 
 def gui(residuals_df, simulated_chi2, chi2_observed, monte_p, ordinal_predictors, ordinal_means, ordinal_stds, ordinal_slopes, ordinal_results):
 
