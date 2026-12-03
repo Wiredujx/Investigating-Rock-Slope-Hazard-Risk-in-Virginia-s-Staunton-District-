@@ -31,7 +31,7 @@ def clastSizes(rock_slopes):
 
     return size_result
 
-def common_characteristics_plot(rock_slopes):
+def commonCharacteristicsPlot(rock_slopes):
     types_results = clastTypes(rock_slopes)
     size_result = clastSizes(rock_slopes)
 
@@ -418,8 +418,7 @@ def gui(residuals_df, simulated_chi2, chi2_observed, monte_p, ordinal_predictors
 
 def main():
     rock_slopes = importData()
-    clastTypes(rock_slopes)
-    clastSizes(rock_slopes)
+    commonCharacteristicsPlot(rock_slopes)
     ordinal_data = ordinalRegression(rock_slopes)
     chi_data = chiSquared(rock_slopes)
     monte_carlo_data = monteCarlo(chi_data[0], chi_data[2])
