@@ -37,10 +37,8 @@ def common_characteristics_table(rock_slopes):
     summary_table = types_results.join(size_result)
     print(summary_table, '\n')
 
-    main()
     return summary_table
 
-common_characteristics_table(rock_slopes)
 """
 ordinalRegression
 
@@ -418,7 +416,7 @@ def gui(residuals_df, simulated_chi2, chi2_observed, monte_p, ordinal_predictors
 
 def main():
     rock_slopes = importData()
-    commonCharacteristicsPlot(rock_slopes)
+    common_characteristics_table(rock_slopes)
     ordinal_data = ordinalRegression(rock_slopes)
     chi_data = chiSquared(rock_slopes)
     monte_carlo_data = monteCarlo(chi_data[0], chi_data[2])
