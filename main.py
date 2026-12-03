@@ -31,6 +31,16 @@ def clastSizes(rock_slopes):
 
     return size_result
 
+def common_characteristics_plot(rock_slopes):
+    types_results = clastTypes(rock_slopes)
+    size_result = clastSizes(rock_slopes)
+
+    summary_table = types_results.join(size_result)
+
+    print(summary_table)
+
+    return summary_table
+
 """
 ordinalRegression
 

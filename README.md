@@ -221,17 +221,36 @@ RESULTS
 Question 1:
 
 <div align ="center">
-Common Clast Types Based on Risk
+Table 5: Most common Clast Types Based on Risk
 |Risk Type| Common Type
 |---|----|
 |High Risk| Spheroidal
 |Medium Risk| Spheroidal
 |Low Risk| Spheroidal
 
+Table 5 showcases the common clast types based on the risk of the rock slopes.
+A noticeable trend among the three risks types is that they all have the spheroidal clast type
+as the most common clast type. This reveals that the spheroidal clast type is the most common clast type in the Staunton District as a whole.
+
+
+
+<div align = "center">
+Table 6: Most Common Clast Sizes Based on Risk
+|Risk Type| Common Size (cy)
+|---|----|
+|High Risk| 4.0
+|Medium Risk| 6.0
+|Low Risk| 2.0
+
+Table 6 showcases the most common clast sizes based on the risk of the rock slopes. Amongst the
+risks, low risk rock slopes have the lowest common size, with a quanity of 2.0. The type of risk with the highest common size is Medium, with a quanity of 6.0.
+
+Comm
+
 Question 2:
 
 <div align="center">
-Table 5: Results of Ordinal Regression
+Table 7: Results of Ordinal Regression
 
 | Variable | Coefficient | Std. Error | z-value | P-value | 95% CI Lower | 95% CI Upper |
 |---|---:|---:|---:|---:|---:|---:|
@@ -242,7 +261,7 @@ Table 5: Results of Ordinal Regression
 | 1/2 (Threshold) | 0.7954 | 0.0832 | 9.5565 | 0.0000 | 0.6322 | 0.9585|
 </div>
 
-Table 5 sumarizes the results of the ordinal regression of slope height, length, and angle to the risk classification. The p-value for all independent variables are significantly smaller than 0.05, implying that there is a significant statitical association between these variables and the risk classifications. Thus, the null hypotheses is rejected.
+Table 7 sumarizes the results of the ordinal regression of slope height, length, and angle to the risk classification. The p-value for all independent variables are significantly smaller than 0.05, implying that there is a significant statitical association between these variables and the risk classifications. Thus, the null hypotheses is rejected.
 
 The positive coefficients indicate that greater slope height, length, and angle are associated with higher odds of a slope being classified into a higher risk category, holding the other predictors constant. Because the independent variables were standardized, height stands out for having a much larger coefficient suggesting that is has the strongest extimated association with risk classification among the three physical characteristics.
 
@@ -257,7 +276,7 @@ The positive coefficients indicate that greater slope height, length, and angle 
 Question 3:
 
 <div align="center">
-Table 6 –Python Compiled Count of Risk per County (Observed Frequency)
+Table 8 –Python Compiled Count of Risk per County (Observed Frequency)
 
 |County     |Low | Medium | High |   
 |-----------|----|--------|------|             
@@ -278,10 +297,10 @@ Table 6 –Python Compiled Count of Risk per County (Observed Frequency)
 - P-value: 0.01801547973991742  
 - Degrees of freedom: 20  
 
-Table 7 summarizes the chi-squared test results from the python script. The calculated chi-square statistic is 35.41, with a corresponding p-value of 0.0180. At a significance level of 0.05, the p-value is sufficiently small to reject the null hypothesis. This suggests that there is a significant statistical association between county and risk classification. The results from using python to calulate the chi-square statistic and p-value differ from using excel. The Excel analysis reports χ² = 34.46 and p = 0.0110, while the Python analysis reports χ² = 35.41 and p = 0.0180. This is due to adding Clark county to the dataset.
+Table 8 summarizes the chi-squared test results from the python script. The calculated chi-square statistic is 35.41, with a corresponding p-value of 0.0180. At a significance level of 0.05, the p-value is sufficiently small to reject the null hypothesis. This suggests that there is a significant statistical association between county and risk classification. The results from using python to calulate the chi-square statistic and p-value differ from using excel. The Excel analysis reports χ² = 34.46 and p = 0.0110, while the Python analysis reports χ² = 35.41 and p = 0.0180. This is due to adding Clark county to the dataset.
               
 <div align="center">
-Table 7 –Python Compiled Expected Frequency 
+Table 9 –Python Compiled Expected Frequency 
 
 |County     | Low   |  Medium | High |
 |-----------|-------|---------|------|               
