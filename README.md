@@ -216,8 +216,10 @@ Visualization:
 
 
 
-RESULTS 
+RESULTS
+
 Question 1:
+
 <div align ="center">
 Common Clast Types Based on Risk
 |Risk Type| Common Type
