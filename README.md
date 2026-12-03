@@ -223,10 +223,11 @@ Question 1:
 <div align ="center">
 Table 5: Most common Clast Types Based on Risk
 |Risk Type| Common Type
-|---|----|
+|:---:|:---:|
 |High Risk| Spheroidal
 |Medium Risk| Spheroidal
 |Low Risk| Spheroidal
+</div>
 
 Table 5 showcases the common clast types based on the risk of the rock slopes.
 A noticeable trend among the three risks types is that they all have the spheroidal clast type
@@ -237,10 +238,11 @@ as the most common clast type. This reveals that the spheroidal clast type is th
 <div align = "center">
 Table 6: Most Common Clast Sizes Based on Risk
 |Risk Type| Common Size (cy)
-|---|----|
+|:---:|:---:|
 |High Risk| 4.0
 |Medium Risk| 6.0
 |Low Risk| 2.0
+</div>
 
 Table 6 showcases the most common clast sizes based on the risk of the rock slopes. Amongst the
 risks, low risk rock slopes have the lowest common size, with a quanity of 2.0. The type of risk with the highest common size is Medium, with a quanity of 6.0.
