@@ -223,7 +223,7 @@ RESULTS
 Question 1:
 
 <div align ="center">
-Table 5: Most common Clast Types Based on Risk
+Table 5: Most Common Clast Types Based on Risk
 
 | Risk Type | Clast Type |
 |:---:|:---:|
@@ -240,7 +240,7 @@ as the most common clast type. This reveals that the spheroidal clast type is th
 <div align = "center">
 Table 6: Most Common Clast Sizes Based on Risk
 
-| Risk Type | Common Size (cy) |
+| Risk Type | Clast Size (cy) |
 |:---:|:---:|
 | High Risk | 4.0 |
 | Medium Risk | 6.0 |
