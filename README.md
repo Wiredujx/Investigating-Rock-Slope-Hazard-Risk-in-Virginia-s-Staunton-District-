@@ -43,13 +43,11 @@ more frequently associated with high-risk slopes. Variables of interest include 
 
 2. How much is the size and angle of the rock slope related to risk? 
 
-A ordinal regression can be used to create a model with the following elements: height, length, and angle of a rock slope in relation to risk so that any significant correlation between any of the geometrical characteristics of a rock slope can be observed. 
+An ordinal regression can be used to create a model with the following elements: height, length, and angle of a rock slope in relation to risk. This is to determine if there is a relationship between the physical characteristics of a slope and its risk classification.
 
 3. Is there a statistical association between county and rock slope risk classification? 
 
-A chi-square test for independence can be performed using county and risk classifications to determine if the distribution of risk levels 
-differs significantly among counties. This analysis may help determine if differences in county-level risk concentrations are statistically 
-meaningful rather than random variation.  
+A chi-square test for independence can be performed using county and risk classifications to determine if the distribution of risk levels differs significantly among counties. This analysis may help determine if differences in county-level risk concentrations are statistically meaningful rather than random variation.  
 
 ---
 
@@ -89,7 +87,7 @@ Expected Visualizations:
 
 Question 2: Association between Risk, Slope angle, Height, and Length 
 
-The objective of this analysis is to determine if the physical characteristics of the rock slopes are statistically associated with their risk clasifications. Because the dependent variable, risk, is made up of three ordered categories, Low, Medium, and High, a ordinal regression was chosen. This allows for the estimation of which independent variable, slope height, slope length, or slope angle, has a stronger relationship with risk.
+The objective of this analysis is to determine if the physical characteristics of the rock slopes are statistically associated with their risk classifications. Because the dependent variable, risk, is made up of three ordered categories, Low, Medium, and High, an ordinal regression was chosen. This allows for the estimation of which independent variable, slope height, slope length, or slope angle, has a stronger relationship with risk.
 
 The null hypothesis (H₀) states that slope height, slope length, and slope angle have no statistically significant association with rock slope risk classification. The alternative hypothesis (Hₐ) states that at least one of these physical characteristics has a statistically significant association with risk classification.
 
@@ -126,25 +124,17 @@ Expected Visualizations:
 
 Question 3: County-Risk Association Analysis 
 
-To determine if there is an association between county and rock-slope risk classification, a chi-squared test of independence was performed
-using Microsoft Excel. The null hypothesis (H₀) states that county and risk classification are independent while the alternative hypothesis
-(Hₐ) states risk classification is associated with county. Table 3 presents the observed counts of high, medium, and low risk rock slopes for
-each county. The table has 10 counties and 3 risk categories, resulting in 18 degrees of freedom, calculated from the formula, where r is the
-number of rows and c is the number of columns. Table 4 presents the expected frequencies for each county and risk category using the formula:  
+To determine if there is an association between county and rock-slope risk classification, a chi-squared test of independence was performed using Microsoft Excel. The null hypothesis (H₀) states that county and risk classification are independent while the alternative hypothesis (Hₐ) states risk classification is associated with county. Table 3 presents the observed counts of high, medium, and low risk rock slopes for each county. The table has 10 counties and 3 risk categories, resulting in 18 degrees of freedom, calculated from the formula, where r is the number of rows and c is the number of columns. Table 4 presents the expected frequencies for each county and risk category using the formula:  
 
 $$
 E = \frac{\text{County Total} \times \text{Risk Total}}{\text{Grand Total}}
 $$
 
-Table 3 summarizes the chi-squared test results. The calculated chi-square statistic is 34.46, with a corresponding p-value of 0.0110. At a
-significance level of 0.05, the p-value is sufficiently small to reject the null hypothesis. This suggests that there is a significant
-association between county and risk classification.  
+Table 3 summarizes the chi-squared test results. The calculated chi-square statistic is 34.46, with a corresponding p-value of 0.0110. At a significance level of 0.05, the p-value is sufficiently small to reject the null hypothesis. This suggests that there is a significant association between county and risk classification.  
 
-However, a limitation of the analysis is that approximately 27% of cells have an expected frequency below 5. With the chi-squared test, it is expected that at least 80% of the cells have a value of 5 or greater. With approximately 30% of the cells being below a count of 5, the results
-should be interpreted with caution. 
+However, a limitation of the analysis is that approximately 27% of cells have an expected frequency below 5. With the chi-squared test, it is expected that at least 80% of the cells have a value of 5 or greater. With approximately 30% of the cells being below a count of 5, the results should be interpreted with caution. 
 
-A Monte Carlo simulation was also performed in excel. With 100,000 replicants, the Monte Carlo p-value was 0.010180. This was consistent with
-the chi-squared test, suggesting that there is an association between county and risk level. 
+A Monte Carlo simulation was also performed in excel. With 100,000 simulations, the Monte Carlo p-value was 0.010180. This was consistent with the chi-squared test, suggesting that there is an association between county and risk level. 
 
 <div align="center">
 Table 2 –Count of Risk per County (Observed Frequency) 
@@ -205,10 +195,7 @@ Tools:
 
 Methods: 
 
-A chi-square test of independence will be performed to determine whether county and rock slope risk classification are statistically associated.
-Observed frequencies will be calculated from the dataset and compared against expected frequencies. The chi-square statistic and p-value will
-be used to determine whether differences among counties are statistically significant. A Monte Carlo simulation will be performed alongside the
-chi-square test to confirm consistantcy as ~30% of the cells have values less than 5. 
+A chi-square test of independence will be performed to determine whether county and rock slope risk classification are statistically associated. Observed frequencies will be calculated from the dataset and compared against expected frequencies. The chi-square statistic and p-value will be used to determine whether differences among counties are statistically significant. A Monte Carlo simulation will be performed alongside the chi-square test to confirm consistency as ~30% of the cells have values less than 5. 
 
 Visualization: 
 
@@ -233,7 +220,7 @@ Table 5: Most Common Clast Types Based on Risk
 </div>
 
 Table 5 shows the most common clast type based on the risk of a rock slope. It was identified among the three risks types that spheroidal clast types
-are the most common. This reveal that this clast type can be found most commonly in low, medium, and high-risk rock slopes.
+are the most common. This reveals that this clast type can be found most commonly in low, medium, and high-risk rock slopes.
 
 
 
@@ -247,7 +234,7 @@ Table 6: Most Common Clast Sizes Based on Risk
 | Low Risk | 2.0 |
 </div>
 
-Table 6 on the otherhand shows the most common clast size based on the risk of a rock slope. For low-risk rock slopes the most common clast size is 2 cubic yards in volume, while for medium-risk it was 6 cubic yards, and 4 cubic yards for high-risk rock slopes. So for medium-risk rock slopes, they have the highest clast size, while as low risk has the lowest.
+Table 6, on the other hand, shows the most common clast size based on the risk of a rock slope. For low-risk rock slopes the most common clast size is 2 cubic yards in volume, while for medium-risk it was 6 cubic yards, and 4 cubic yards for high-risk rock slopes. So for medium-risk rock slopes, they have the highest clast size, while as low risk has the lowest.
 
 Question 2:
 
@@ -263,15 +250,15 @@ Table 7: Results of Ordinal Regression
 | 1/2 (Threshold) | 0.7954 | 0.0832 | 9.5565 | 0.0000 | 0.6322 | 0.9585|
 </div>
 
-Table 7 sumarizes the results of the ordinal regression of slope height, length, and angle to the risk classification. The p-value for all independent variables are significantly smaller than 0.05, implying that there is a significant statitical association between these variables and the risk classifications. Thus, the null hypotheses is rejected.
+Table 7 summarizes the results of the ordinal regression of slope height, length, and angle to the risk classification. The p-value for all independent variables are significantly smaller than 0.05, implying that there is a significant statistical association between these variables and the risk classifications. Thus, the null hypotheses is rejected.
 
-The positive coefficients indicate that greater slope height, length, and angle are associated with higher odds of a slope being classified into a higher risk category, holding the other predictors constant. Because the independent variables were standardized, height stands out for having a much larger coefficient suggesting that is has the strongest extimated association with risk classification among the three physical characteristics.
+The positive coefficients indicate that greater slope height, length, and angle are associated with higher odds of a slope being classified into a higher risk category, holding the other predictors constant. Because the independent variables were standardized, height stands out for having a much larger coefficient suggesting that is has the strongest estimated association with risk classification among the three physical characteristics.
 
 
 
 <p align="center">
 <img width="1260" height="410" alt="image" src="results_for_question_2.png" /><br>
-<b>Figure 2: Predicted Probability of Risk Categories for SlopeHeight, Length, and Angle</b>
+<b>Figure 2: Predicted Probability of Risk Categories for Slope Height, Length, and Angle</b>
 </p>
 
 
@@ -299,7 +286,7 @@ Table 8 –Python Compiled Count of Risk per County (Observed Frequency)
 - P-value: 0.01801547973991742  
 - Degrees of freedom: 20  
 
-Table 8 summarizes the chi-squared test results from the python script. The calculated chi-square statistic is 35.41, with a corresponding p-value of 0.0180. At a significance level of 0.05, the p-value is sufficiently small to reject the null hypothesis. This suggests that there is a significant statistical association between county and risk classification. The results from using python to calulate the chi-square statistic and p-value differ from using excel. The Excel analysis reports χ² = 34.46 and p = 0.0110, while the Python analysis reports χ² = 35.41 and p = 0.0180. This is due to adding Clark county to the dataset.
+Table 8 summarizes the chi-squared test results from the python script. The calculated chi-square statistic is 35.41, with a corresponding p-value of 0.0180. At a significance level of 0.05, the p-value is sufficiently small to reject the null hypothesis. This suggests that there is a significant statistical association between county and risk classification. The results from using python to calculate the chi-square statistic and p-value differ from using excel. The Excel analysis reports χ² = 34.46 and p = 0.0110, while the Python analysis reports χ² = 35.41 and p = 0.0180. This is due to adding Clark County to the dataset.
               
 <div align="center">
 Table 9 –Python Compiled Expected Frequency 
@@ -326,16 +313,16 @@ However, a limitation of the analysis is that approximately 36% of cells have an
 
 - Null hypothesis: There is not an association between county and risk classification.
 - Alternative hypothesis: There is an association between county and risk classification.
-- Chi2 result: the p-value is less than alpha, reject the null hypothosis.
+- Chi2 result: the p-value is less than 0.05, reject the null hypothesis.
 
-Because approximately 36% of the cells have expected frequencies below five, the core assumptions of the chi-square test are not satisfied. A Monte Carlo simulation was performed as an aditional method for evaluating association. With 100,000 replicants, the Monte Carlo p-value was 0.0169. This was consistent withthe chi-squared test, suggesting that there is an association between county and risk level. 
+Because approximately 36% of the cells have expected frequencies below five, the core assumptions of the chi-square test are not satisfied. A Monte Carlo simulation was performed as an additional method for evaluating association. With 100,000 simulations, the Monte Carlo p-value was 0.0169. This was consistent with the chi-squared test, suggesting that there is an association between county and risk level. 
 
 - Observed chi2:  35.41223593395713  
 - Number of simulations:  100000  
-- Monte Carlo p-vaule:  0.016949830501694983  
+- Monte Carlo p-value:  0.016949830501694983  
 - Null hypothesis: There is not an association between county and risk classification.  
 - Alternative hypothesis: There is an association between county and risk classification.  
-- Chi2 result: the p-value is less than alpha, reject the null hypothosis.  
+- Chi2 result: the p-value is less than 0.05, reject the null hypothesis.  
 
 Figure 3 provides a visual representation of the accuracy and precision of the results. The Pearson Residual Heat map shows outliers in the expected vs observed counts. The Rockbridge and Highland High Risk counts are outliers compared to the rest with the absolute value of the residual being greater than 2.
 
@@ -343,14 +330,14 @@ The Monte Carlo Chi-square Null distribution is a visualization of the 100000 si
 
 <p align="center">
 <img width="1260" height="510" alt="image" src="results_for_question_3.png" /><br>
-<b>Figure 3: County vs. Risk Classification Pearson Residual Heatmap & Monte Carlo Chi-square Null Distribution</b>
+<b>Figure 3: County vs. Risk Classification Pearson Residual Heat map & Monte Carlo Chi-square Null Distribution</b>
 </p>
 
 CONCLUSIONS 
 
 Question 1
 
-The results of the tables generated for this question revealed that spheroidal clast types are the most common clast type of the identified rock slopes in the Staunton District (Table 5). The results also revealed that  medium-risk rock slopes generally hold the largest clast size (Table 6), drawing a possible conclusion that high-risk rock slopes are not guaranteed to have clasts larger than 4 cubic yards. Observing the relationship between clast size and type prove valuable, but there are additional factors that also contribute to risk.
+The results of the tables generated for this question revealed that spheroidal clast types are the most common clast type of the identified rock slopes in the Staunton District (Table 5). The results also revealed that medium-risk rock slopes generally hold the largest clast size (Table 6), drawing a possible conclusion that high-risk rock slopes are not guaranteed to have clasts larger than 4 cubic yards. Observing the relationship between clast size and type prove valuable, but there are additional factors that also contribute to risk.
 
 Question 2
 
@@ -358,12 +345,12 @@ The results of the ordinal regression found a statistically significant associat
 
 Slope height, length and angle all had positive regression coefficients (Table 7), meaning that there is a correlation with an increase in size and angle of a slope with an increase of risk classification. This is also shown in Figure 2. Of the three physical characteristics, height had the largest regression coefficient indicating that it has the strongest estimated association with risk.
 
-Observations imply that there is more influence between a rock slopes' physical characteristics and risk classification.  
+Is size and angle of the rock slope related to risk? These findings imply that there is indeed a relation between a rock slopes' physical characteristics and risk classification. 
 
 Question 3
 
-The results of the chi-square test found a statistically significant association between county and risk classification. The analysis produced a p-value of 0.0180, which is below the 0.05 significant level. Therefore, the null hypothesis was rejected, indicating that the distribution of rock slope risk classifications differs among counties. The Pearson residual heatmap also identified Rockbridge and Highland counties as having notable differences in their observed high-risk counts compared to expected frequencies. 
+The results of the chi-square test found a statistically significant association between county and risk classification. The analysis produced a p-value of 0.0180, which is below the 0.05 significant level. Therefore, the null hypothesis was rejected, indicating that the distribution of rock slope risk classifications differs among counties. The Pearson residual heat map also identified Rockbridge and Highland counties as having notable differences in their observed high-risk counts compared to expected frequencies. 
 
-However, approximatly 36% of the expected cell frequencies were below five. This violates an importaint assumption of the chi-square test. A Monte Carlo simulation provides additional support for the finding, with a p-value of 0.0169. This is still below the 0.05 significant level.
+However, approximately 36% of the expected cell frequencies were below five. This violates an important assumption of the chi-square test. A Monte Carlo simulation provides additional support for the finding, with a p-value of 0.0169. This is still below the 0.05 significant level.
 
 With these findings, county location appears to be an important factor with the distribution of rock slope hazards in the Staunton District.
