@@ -346,4 +346,20 @@ The Monte Carlo Chi-square Null distribution is a visualization of the 100000 si
 
 CONCLUSIONS 
 
-(To be completed during PHASE III) 
+Question 1
+
+Question 2
+
+The results of the ordinal regression found a statistically significant association between slope height, length, angle and the risk classification. All three of the independent variables had p-values less than 0.05, resulting in a rejection in the null hypothesis.
+
+Slope height, length and angle all had positive regression coefficients (Table 7), meaning that there is a correlation with an increase in size and angle of a slope with an increase of risk classification. This is also shown in Figure 2. Of the three physical characteristics, height had the largest regression coefficient indicating that it has the strongest estimated association with risk.
+
+Is size and angle of the rock slope related to risk? These findings imply that there is indeed a relation between a rock slopes' physical characteristics and risk classification.  
+
+Question 3
+
+The results of the chi-square test found a statistically significant association between county and risk classification. The analysis produced a p-value of 0.0180, which is below the 0.05 significant level. Therefore, the null hypothesis was rejected, indicating that the distribution of rock slope risk classifications differs among counties. The Pearson residual heatmap also identified Rockbridge and Highland counties as having notable differences in their observed high-risk counts compared to expected frequencies. 
+
+However, approximatly 36% of the expected cell frequencies were below five. This violates an importaint assumption of the chi-square test. A Monte Carlo simulation provides additional support for the finding, with a p-value of 0.0169. This is still below the 0.05 significant level.
+
+With these findings, county location appears to be an importaint factor with the distribution of rock slope hazards in the Saunton area.
