@@ -353,6 +353,8 @@ CONCLUSIONS
 
 Question 1
 
+The results of the tables generated for this question revealed that the spheroidal clast type is the most common type of clast throughout the city of Staunton (See Table 5). The results also revealed the Medium Risk Rock Slopes generally hold the largest clast sizes (See Table 6), drawing a possible conclusion that a High Risk Rock Slope does not guarantee large clasts within the slope, and there are other factors that better support its risk level beyond clast size.
+
 Question 2
 
 The results of the ordinal regression found a statistically significant association between slope height, length, angle and the risk classification. All three of the independent variables had p-values less than 0.05, resulting in a rejection in the null hypothesis.
