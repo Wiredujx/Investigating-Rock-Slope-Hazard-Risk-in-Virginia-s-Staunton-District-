@@ -350,7 +350,7 @@ CONCLUSIONS
 
 Question 1
 
-The results of the tables generated for this question revealed that spheroidal clast types are the most common clast type of the identified rock slopes in the Staunton District (Table 5). The results also revealed that  medium-risk rock slopes generally hold the largest clast sizes (Table 6), drawing a possible conclusion that high-risk rock slopes are not guaranteed to have clasts larger than 4 cubic yards. Observing the relationship between clast size and type prove valuable, but there are additional factors that also contribute to risk.
+The results of the tables generated for this question revealed that spheroidal clast types are the most common clast type of the identified rock slopes in the Staunton District (Table 5). The results also revealed that  medium-risk rock slopes generally hold the largest clast size (Table 6), drawing a possible conclusion that high-risk rock slopes are not guaranteed to have clasts larger than 4 cubic yards. Observing the relationship between clast size and type prove valuable, but there are additional factors that also contribute to risk.
 
 Question 2
 
