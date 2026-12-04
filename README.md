@@ -36,7 +36,7 @@ Table 1 — Snippet of rock slope data
 
 CHOSEN QUESTIONS 
 
-1. What clast types and sizes are most common in high-risk, medium-risk, and low-risk rock slope areas?  
+1. What clast types and sizes are most common in high-risk, medium-risk, and low-risk rock slopes?  
 
 Trends may be identified between Clast Type, Clast Size, and qualitative Risk classifications to determine whether certain rock characteristics are
 more frequently associated with high-risk slopes. Variables of interest include Clast Type, Clast Size, and Risk. 
