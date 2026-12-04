@@ -120,17 +120,17 @@ def ordinalRegression(rock_slopes):
     " association with risk classification.")
 
     if (regression_table["P-value"]["Height (ft)"] < alpha):
-        print("\nOrdinal Regression Height result: the p-value is less than alpha, reject the null hypothosis.")
+        print("\nOrdinal Regression Height result: the p-value is less than alpha, reject the null hypothesis.")
     else:
         print("\nOrdinal Regression Height result: the p-value is greater than alpha, fail to reject the null hypothesis.\n")
 
     if (regression_table["P-value"]["Length (ft)"] < alpha):
-        print("\nOrdinal Regression Length result: the p-value is less than alpha, reject the null hypothosis.")
+        print("\nOrdinal Regression Length result: the p-value is less than alpha, reject the null hypothesis.")
     else:
         print("\nOrdinal Regression Length result: the p-value is greater than alpha, fail to reject the null hypothesis.\n")
 
     if (regression_table["P-value"]["Slope (°)"] < alpha):
-        print("\nOrdinal Regression Slope Angle result: the p-value is less than alpha, reject the null hypothosis.")
+        print("\nOrdinal Regression Slope Angle result: the p-value is less than alpha, reject the null hypothesis.")
     else:
         print("\nOrdinal Regression Slope Angle result: the p-value is greater than alpha, fail to reject the null hypothesis.\n")
 
@@ -201,7 +201,7 @@ def chiSquared(rock_slopes):
     print("Null hypothesis: There is not an association between county and risk classification.")
     print("Alternative hypothesis: There is an association between county and risk classification.")
     if (p < alpha):
-        print("\nChi2 result: the p-value is less than alpha, reject the null hypothosis.")
+        print("\nChi2 result: the p-value is less than alpha, reject the null hypothesis.")
     else:
         print("\nChi2 result: the p-value is greater than alpha, fail to reject the null hypothesis.\n")
 
@@ -261,13 +261,13 @@ def monteCarlo(risk_summary, chi2_observed):
     print("\n\n\n Monte Carlo test. \n\n")
     print("Observed chi2: ", chi2_observed)
     print("number of simulations: ", n_simulations)
-    print("monte carlo p-vaule: ", p_value)
+    print("monte carlo p-value: ", p_value)
 
     #hypothesis
     print("Null hypothesis: There is not an association between county and risk classification.")
     print("Alternative hypothesis: There is an association between county and risk classification.")
     if (p_value < alpha):
-        print("\nChi2 result: the p-value is less than alpha, reject the null hypothosis.")
+        print("\nChi2 result: the p-value is less than alpha, reject the null hypothesis.")
     else:
         print("\nChi2 result: the p-value is greater than alpha, fail to reject the null hypothesis.\n")
     
