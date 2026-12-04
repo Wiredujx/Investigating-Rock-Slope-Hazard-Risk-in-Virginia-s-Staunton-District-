@@ -232,8 +232,8 @@ Table 5: Most Common Clast Types Based on Risk
 | Low Risk | Spheroidal |
 </div>
 
-Table 5 showcases the common clast types based on the risk of the rock slopes. A noticeable trend among the three risks types is that they all have the spheroidal clast type
-as the most common clast type. This reveals that the spheroidal clast type is the most common clast type in the Staunton District as a whole.
+Table 5 shows the most common clast type based on the risk of a rock slope. It was identified among the three risks types that spheroidal clast types
+are the most common. This reveal that this clast type can be found most commonly in low, medium, and high-risk rock slopes.
 
 
 
