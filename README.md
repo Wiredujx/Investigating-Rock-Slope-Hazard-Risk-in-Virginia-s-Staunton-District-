@@ -366,4 +366,4 @@ The results of the chi-square test found a statistically significant association
 
 However, approximatly 36% of the expected cell frequencies were below five. This violates an importaint assumption of the chi-square test. A Monte Carlo simulation provides additional support for the finding, with a p-value of 0.0169. This is still below the 0.05 significant level.
 
-With these findings, county location appears to be an importaint factor with the distribution of rock slope hazards in the Saunton area.
+With these findings, county location appears to be an important factor with the distribution of rock slope hazards in the Staunton District.
