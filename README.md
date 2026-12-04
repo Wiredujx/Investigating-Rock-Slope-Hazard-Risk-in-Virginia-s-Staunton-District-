@@ -350,7 +350,7 @@ CONCLUSIONS
 
 Question 1
 
-The results of the tables generated for this question revealed that the spheroidal clast type is the most common type of clast throughout the city of Staunton (See Table 5). The results also revealed the Medium Risk Rock Slopes generally hold the largest clast sizes (See Table 6), drawing a possible conclusion that a High Risk Rock Slope does not guarantee large clasts within the slope, and there are other factors that better support its risk level beyond clast size.
+The results of the tables generated for this question revealed that spheroidal clast types are the most common clast type of the identified rock slopes in the Staunton District (Table 5). The results also revealed that  medium-risk rock slopes generally hold the largest clast sizes (Table 6), drawing a possible conclusion that high-risk rock slopes are not guaranteed to have clasts larger than 4 cubic yards. Observing the relationship between clast size and type prove valuable, but there are additional factors that also contribute to risk.
 
 Question 2
 
@@ -358,7 +358,7 @@ The results of the ordinal regression found a statistically significant associat
 
 Slope height, length and angle all had positive regression coefficients (Table 7), meaning that there is a correlation with an increase in size and angle of a slope with an increase of risk classification. This is also shown in Figure 2. Of the three physical characteristics, height had the largest regression coefficient indicating that it has the strongest estimated association with risk.
 
-Is size and angle of the rock slope related to risk? These findings imply that there is indeed a relation between a rock slopes' physical characteristics and risk classification.  
+Observations imply that there is more influence between a rock slopes' physical characteristics and risk classification.  
 
 Question 3
 
