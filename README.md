@@ -38,12 +38,12 @@ CHOSEN QUESTIONS
 
 1. What clast types and sizes are most common in high-risk, medium-risk, and low-risk rock slopes?  
 
-Trends may be identified between Clast Type, Clast Size, and qualitative Risk classifications to determine whether certain rock characteristics are
-more frequently associated with high-risk slopes. Variables of interest include Clast Type, Clast Size, and Risk. 
+Trends may be identified between clast type, clast size, and qualitative risk classifications to determine whether certain rock characteristics are
+more frequently associated with high-risk slopes. Variables of interest include clast type, clast size, and risk. 
 
-2. Is the size and angle of the rock slope related to risk? 
+2. How much is the size and angle of the rock slope related to risk? 
 
-A ordinal regression can but used to create a model of the various inputs (height, length, and angle of slope) in relation to risk.
+A ordinal regression can be used to create a model with the following elements: height, length, and angle of a rock slope in relation to risk so that any significant correlation between any of the geometrical characteristics of a rock slope can be observed. 
 
 3. Is there a statistical association between county and rock slope risk classification? 
 
