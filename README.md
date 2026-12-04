@@ -225,7 +225,7 @@ Question 1:
 <div align ="center">
 Table 5: Most common Clast Types Based on Risk
 
-| Risk Type | Common Type |
+| Risk Type | Clast Type |
 |:---:|:---:|
 | High Risk | Spheroidal |
 | Medium Risk | Spheroidal |
