@@ -118,6 +118,8 @@ As the slope height, length, and angle data has widely different scales, they ar
 This allows for the regression coefficients to be more easily compared. The OrderedModel function can then be used to construct the ordinal regression model. The resulting summary will provide p-values and coefficients for each independent variable.
 
 Expected Visualizations: 
+    
+    Ordinal Regression summary table
     Probability Plot
      
 
