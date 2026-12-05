@@ -26,12 +26,12 @@ The dataset is from the VDOT Staunton District's maintenance and inventory recor
 <div align="center">
 Table 1 — Snippet of rock slope data
 
-|   County  |  Latitude | Longitude  | Height (ft) | Length (ft) | Slope (°) | Clast Size (cy) | Clast Type | Probability | Impact |
-|-----------|-----------|------------|-------------|-------------|-----------|-----------------|------------|-------------|--------|
-| Alleghany | 37.867475 | -79.947153 |     70.2    |     415     |   61.5    |        12       | Spheroidal |     High    | Medium |
-| Alleghany | 37.811385 | -79.798305 |     79.4    |     300     |   78.8    |        8        | Spheroidal |     High    | High   |
-| Alleghany | 37.808559 | -79.797059 |     65.4    |     400     |   87.2    |        8        | Spheroidal |     High    | High   |
-| Alleghany | 37.73331  | -80.22598  |     45.8    |     450     |   61.8    |        4        | Discoidal  |     High    | Medium |
+|   County  |  Latitude | Longitude  | Height (ft) | Length (ft) | Slope (°) | Clast Size (cy) | Clast Type | Probability | Impact | Risk |
+|-----------|-----------|------------|-------------|-------------|-----------|-----------------|------------|-------------|--------|------|
+| Alleghany | 37.867475 | -79.947153 |     70.2    |     415     |   61.5    |        12       | Spheroidal |     High    | Medium | High |
+| Alleghany | 37.811385 | -79.798305 |     79.4    |     300     |   78.8    |        8        | Spheroidal |     High    | High   | High |
+| Alleghany | 37.808559 | -79.797059 |     65.4    |     400     |   87.2    |        8        | Spheroidal |     High    | High   | High |
+| Alleghany | 37.73331  | -80.22598  |     45.8    |     450     |   61.8    |        4        | Discoidal  |     High    | Medium | Medium |
 </div>
 
 CHOSEN QUESTIONS 
