@@ -35,7 +35,17 @@ def clastTypes(rock_slopes):
     types_result = rock_slopes.groupby('Risk').agg(common_type =("Clast Type", lambda x: x.mode()[0]))
     print("Common Clast Types:")
     print(types_result, '\n')
-    
+
+    clasttype_count = rock_slopes.groupby(['Risk', 'Clast Type']).size().unstack(fill_value=0)
+    print(clasttype_count)
+    clasttype_count.plot(kind='bar', figsize=(8,5))
+
+    plt.title("Clast Type Frequency based on Risk Level")
+    plt.xlabel("Risk Level")
+    plt.ylabel("Number of slopes")
+    plt.legend(title = 'Clast Type')
+    plt.tight_layout()
+    plt.show()
     
     return types_result
 
@@ -59,6 +69,16 @@ def clastSizes(rock_slopes):
     size_result = rock_slopes.groupby('Risk').agg(common_size = ("Clast Size (cy)", lambda x: x.dropna().mode().iloc[0] if not x.dropna().mode().empty else None))
     print("Common Clast Sizes")
     print(size_result, '\n')
+
+    clastsize_count = rock_slopes.groupby(['Risk', 'Clast Size (cy)']).size().unstack(fill_value=0)
+    clastsize_count.plot(kind='bar', figsize =(10,5))
+
+    plt.title("Clast Size frequency based on Risk Level")
+    plt.xlabel("Risk Level")
+    plt.ylabel("Number of slopes")
+    plt.legend(title = 'Clast Size (cy)')
+    plt.tight_layout()
+    plt.show()
 
     return size_result
 
