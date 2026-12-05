@@ -16,15 +16,46 @@ def importData():
 
 #Solving Question 1:
 
+"Qualitative Analysis"
+
 def clastTypes(rock_slopes):
+    """"
+    The groupby function takes the Risk column from the dataset and generates groups based on
+    risk classification
+
+    The aggregate function calculates a summary statistic from each data group, in this case,
+     summary statistic is common clast type
+
+    The lambda function executes the operation without having to define a new function relating
+    clast types to risk groups
+
+    The mode function selects the element that appears the most and the [0] returns the mode as
+    a single value
+    """
     types_result = rock_slopes.groupby('Risk').agg(common_type =("Clast Type", lambda x: x.mode()[0]))
     print("Common Clast Types:")
     print(types_result, '\n')
+    
     
     return types_result
 
 
 def clastSizes(rock_slopes):
+    """
+    The method to determine most common clast sizes was done in a similar fashion to determine most common
+    clast types
+
+    Now the summary statistic is based on Clast Size
+
+    the dropna function was implemented because there were some missing clast sizes
+    in the dataset that had to be removed in order to find the most common clast size
+
+    The iloc[0] function was implemented due to some clast sizes having the same frequency of appearances
+    for the same type of risk
+
+    The conditional statement ensures that the mode function returns a present value instead of a missing
+    value
+    """
     size_result = rock_slopes.groupby('Risk').agg(common_size = ("Clast Size (cy)", lambda x: x.dropna().mode().iloc[0] if not x.dropna().mode().empty else None))
     print("Common Clast Sizes")
     print(size_result, '\n')
