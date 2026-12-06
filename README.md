@@ -268,7 +268,7 @@ The positive coefficients indicate that greater slope height, length, and angle 
 
 <p align="center">
 <img width="1260" height="410" alt="image" src="results_for_question_2.png" /><br>
-<b>Figure 2: Predicted Probability of Risk Categories for Slope Height, Length, and Angle</b>
+<b>Figure 4: Predicted Probability of Risk Categories for Slope Height, Length, and Angle</b>
 </p>
 
 
@@ -340,7 +340,7 @@ The Monte Carlo Chi-square Null distribution is a visualization of the 100000 si
 
 <p align="center">
 <img width="1260" height="510" alt="image" src="results_for_question_3.png" /><br>
-<b>Figure 3: County vs. Risk Classification Pearson Residual Heat map & Monte Carlo Chi-square Null Distribution</b>
+<b>Figure 5: County vs. Risk Classification Pearson Residual Heat map & Monte Carlo Chi-square Null Distribution</b>
 </p>
 
 CONCLUSIONS 
