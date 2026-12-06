@@ -64,6 +64,7 @@ def commonCharacteristicsTable(rock_slopes):
     The conditional statement ensures that the mode function returns a present value instead of a missing
     value
     """
+    rock_slopes = rock_slopes[rock_slopes['Risk'] != 'Risk']
     size_result = rock_slopes.groupby('Risk').agg(common_size = ("Clast Size (cy)", lambda x: x.dropna().mode().iloc[0] if not x.dropna().mode().empty else None))
     print("Common Clast Sizes")
     print(size_result, '\n')
