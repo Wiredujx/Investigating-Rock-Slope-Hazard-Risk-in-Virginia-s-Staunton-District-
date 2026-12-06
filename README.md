@@ -227,7 +227,7 @@ Table 6: Number of Clast Types Based on Risk
 
 | Clast Type | Discoidal | Spheroidal | Cylindrical |
 |:---:|:---:|:---:|:---:|
-| Risk |:---:|:---:|:---:|
+| Risk ||||
 | High | 21 | 28 | 0 |
 | Medium | 50 | 73 | 2 |
 | Low | 74 | 75 | 3 |
