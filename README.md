@@ -18,7 +18,7 @@ Dr. Mercy Adeyemi-Kayode
 
 INTRODUCTION 
 
-Rock slopes throughout the Staunton area can vary in size, composition, and geological characteristics. This results in different levels of rock fall risk. One method of improving safety would be to develop tools for identifying slopes that pose a greater risk. By analyzing rock slope inventory data collected by the Virginia department of Transportation (VDOT), statistical methods can be used to investigate relationships between physical slope characteristics, location and assigned risk classifications.
+Rock slopes throughout the Staunton area can vary in size, composition, and geological characteristics. This results in different levels of rock fall risk. One method of improving safety would be to develop tools for identifying slopes that pose a greater risk. By analyzing rock slope inventory data collected by the Virginia Department of Transportation (VDOT), statistical methods can be used to investigate relationships between physical slope characteristics, location and assigned risk classifications.
 
 
 The dataset is from the VDOT Staunton District's maintenance and inventory records. The data was collected initially to inventory rock slopes within the VDOT's Staunton District. It was collected through means of field measurements and on-site observations by VDOT staff. Table 1 is a snippet of the dataset. It contains location identifiers, observed characteristics, and qualitative identifiers of risk (Probability, impact, and total risk).
