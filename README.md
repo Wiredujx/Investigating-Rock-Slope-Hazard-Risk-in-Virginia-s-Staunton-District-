@@ -39,7 +39,7 @@ CHOSEN QUESTIONS
 1. What clast types and sizes are most common in high-risk, medium-risk, and low-risk rock slopes?  
 
 Trends may be identified between clast type, clast size, and qualitative risk classifications to determine whether certain rock characteristics are
-more frequently associated with high-risk slopes. Variables of interest include clast type, clast size, and risk. 
+more frequently associated with certain types of risk slope classifications. Variables of interest include clast type, clast size, and risk. 
 
 2. How much is the size and angle of the rock slope related to risk? 
 
@@ -76,7 +76,7 @@ Tools:
 
 Methods: 
 
-The dataset will be filtered to isolate high-risk rock slopes. Clast type and clast size frequencies will be calculated using Pandas and the max() function where appropriate to identify the most common categories. Frequency distributions and contingency tables will be generated to determine which rock characteristics occur most frequently in high-risk locations. 
+The dataset will be filtered to isolate high-risk, medium-risk, and low-risk rock slopes. Clast type and clast size frequencies will be calculated using Pandas and the mode() function where appropriate to identify the most common categories. Frequency distributions and contingency tables will be generated to determine which rock characteristics occur most frequently between the three different types of risk. 
 
 Expected Visualizations: 
 
@@ -220,7 +220,15 @@ Table 5: Most Common Clast Types Based on Risk
 </div>
 
 Table 5 shows the most common clast type based on the risk of a rock slope. It was identified among the three risks types that spheroidal clast types
-are the most common. This reveals that this clast type can be found most commonly in low, medium, and high-risk rock slopes.
+are the most common. This reveals that this clast type is the most common clast type throughout the entire Staunton area.
+
+<div align = "center">
+| Clast Type | Discoidal | Spheroidal | Cylindrical |
+|:---:|:---:|:---:|:---:|
+| Risk |:---:|:---:|:---:|
+| High | 21 | 28 | 0 |
+| Medium | 50 | 73 | 2 |
+| Low | 74 | 75 | 3 |
 
 
 
