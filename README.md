@@ -229,7 +229,7 @@ are the most common. This reveals that this clast type is the most common clast 
 | High | 21 | 28 | 0 |
 | Medium | 50 | 73 | 2 |
 | Low | 74 | 75 | 3 |
-
+</div>
 
 
 <div align = "center">
