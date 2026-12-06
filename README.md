@@ -236,6 +236,12 @@ Table 6: Most Common Clast Sizes Based on Risk
 
 Table 6, on the other hand, shows the most common clast size based on the risk of a rock slope. For low-risk rock slopes the most common clast size is 2 cubic yards in volume, while for medium-risk it was 6 cubic yards, and 4 cubic yards for high-risk rock slopes. So for medium-risk rock slopes, they have the highest clast size, while as low risk has the lowest.
 
+<p align="center">
+<img width="1260" height="500"
+src="results_for_question_1.png" /><br>
+<b>Figure 2: Clast Type and Clast Size Frequency by Risk Level</b>
+</p>
+
 Question 2:
 
 <div align="center">
