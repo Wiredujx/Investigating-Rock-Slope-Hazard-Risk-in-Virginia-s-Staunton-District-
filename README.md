@@ -223,17 +223,22 @@ Table 5 shows the most common clast type based on the risk of a rock slope. It w
 are the most common. This reveals that this clast type is the most common clast type throughout the entire Staunton area.
 
 <div align = "center">
+Table 6: Number of Clast Types Based on Risk
+
 | Clast Type | Discoidal | Spheroidal | Cylindrical |
 |:---:|:---:|:---:|:---:|
 | Risk |:---:|:---:|:---:|
 | High | 21 | 28 | 0 |
 | Medium | 50 | 73 | 2 |
 | Low | 74 | 75 | 3 |
+</div>
+
+Table 6 showcases the number of clast types present within each Risk classification group. Apart from the Spheroidal clast type being the most common between the risk groups, it's also revealed that the Cylindrical clast type is the least common clast type throughout all of the risk groups making that clast type the least frequent clast type in the Staunton area. This table also reveals that low risk rock-slopes provide the most amount of clast types.
 
 
 
 <div align = "center">
-Table 6: Most Common Clast Sizes Based on Risk
+Table 7: Most Common Clast Sizes Based on Risk
 
 | Risk Type | Clast Size (cy) |
 |:---:|:---:|
@@ -242,7 +247,7 @@ Table 6: Most Common Clast Sizes Based on Risk
 | Low Risk | 2.0 |
 </div>
 
-Table 6, on the other hand, shows the most common clast size based on the risk of a rock slope. For low-risk rock slopes the most common clast size is 2 cubic yards in volume, while for medium-risk it was 6 cubic yards, and 4 cubic yards for high-risk rock slopes. So for medium-risk rock slopes, they have the highest clast size, while as low risk has the lowest.
+Table 7, on the other hand, shows the most common clast size based on the risk of a rock slope. For low-risk rock slopes the most common clast size is 2 cubic yards in volume, while for medium-risk it was 6 cubic yards, and 4 cubic yards for high-risk rock slopes. So for medium-risk rock slopes, they have the highest clast size, while as low risk has the lowest.
 
 <p align="center">
 <img width="1260" height="500"
@@ -253,7 +258,7 @@ src="results_for_question_1.png" /><br>
 Question 2:
 
 <div align="center">
-Table 7: Results of Ordinal Regression
+Table 8: Results of Ordinal Regression
 
 | Variable | Coefficient | Std. Error | z-value | P-value | 95% CI Lower | 95% CI Upper |
 |---|---:|---:|---:|---:|---:|---:|
@@ -264,7 +269,7 @@ Table 7: Results of Ordinal Regression
 | 1/2 (Threshold) | 0.7954 | 0.0832 | 9.5565 | 0.0000 | 0.6322 | 0.9585|
 </div>
 
-Table 7 summarizes the results of the ordinal regression of slope height, length, and angle to the risk classification. The p-value for all independent variables are significantly smaller than 0.05, implying that there is a significant statistical association between these variables and the risk classifications. Thus, the null hypotheses is rejected.
+Table 8 summarizes the results of the ordinal regression of slope height, length, and angle to the risk classification. The p-value for all independent variables are significantly smaller than 0.05, implying that there is a significant statistical association between these variables and the risk classifications. Thus, the null hypotheses is rejected.
 
 The positive coefficients indicate that greater slope height, length, and angle are associated with higher odds of a slope being classified into a higher risk category, holding the other predictors constant. Because the independent variables were standardized, height stands out for having a much larger coefficient suggesting that is has the strongest estimated association with risk classification among the three physical characteristics.
 
@@ -279,7 +284,7 @@ The positive coefficients indicate that greater slope height, length, and angle 
 Question 3:
 
 <div align="center">
-Table 8 –Python Compiled Count of Risk per County (Observed Frequency)
+Table 9 –Python Compiled Count of Risk per County (Observed Frequency)
 
 |County     |Low | Medium | High |   
 |-----------|----|--------|------|             
@@ -300,10 +305,10 @@ Table 8 –Python Compiled Count of Risk per County (Observed Frequency)
 - P-value: 0.01801547973991742  
 - Degrees of freedom: 20  
 
-Table 8 summarizes the chi-squared test results from the python script. The calculated chi-square statistic is 35.41, with a corresponding p-value of 0.0180. At a significance level of 0.05, the p-value is sufficiently small to reject the null hypothesis. This suggests that there is a significant statistical association between county and risk classification. The results from using python to calculate the chi-square statistic and p-value differ from using excel. The Excel analysis reports χ² = 34.46 and p = 0.0110, while the Python analysis reports χ² = 35.41 and p = 0.0180. This is due to adding Clark County to the dataset.
+Table 9 summarizes the chi-squared test results from the python script. The calculated chi-square statistic is 35.41, with a corresponding p-value of 0.0180. At a significance level of 0.05, the p-value is sufficiently small to reject the null hypothesis. This suggests that there is a significant statistical association between county and risk classification. The results from using python to calculate the chi-square statistic and p-value differ from using excel. The Excel analysis reports χ² = 34.46 and p = 0.0110, while the Python analysis reports χ² = 35.41 and p = 0.0180. This is due to adding Clark County to the dataset.
               
 <div align="center">
-Table 9 –Python Compiled Expected Frequency 
+Table 10 –Python Compiled Expected Frequency 
 
 |County     | Low   |  Medium | High |
 |-----------|-------|---------|------|               
