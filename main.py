@@ -32,6 +32,7 @@ def clastTypes(rock_slopes):
     The mode function selects the element that appears the most and the [0] returns the mode as
     a single value
     """
+    rock_slopes = rock_slopes[rock_slopes['Risk'] != 'Risk']
     types_result = rock_slopes.groupby('Risk').agg(common_type =("Clast Type", lambda x: x.mode()[0]))
     print("Common Clast Types:")
     print(types_result, '\n')
