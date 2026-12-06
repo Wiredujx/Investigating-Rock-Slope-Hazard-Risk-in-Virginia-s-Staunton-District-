@@ -86,8 +86,69 @@ def clastSizes(rock_slopes):
 def commonCharacteristicsTable(rock_slopes):
     types_results = clastTypes(rock_slopes)
     size_result = clastSizes(rock_slopes)
+
     summary_table = types_results.join(size_result)
+
     print(summary_table, '\n')
+
+    # -------------------------
+    # Q1 Visual
+    # -------------------------
+    # Create a figure with two side-by-side plots. 
+    # Left plot is frequency of clast types for each risk category
+    # Right plot is frequency of clast sizes for each risk category.
+    
+    fig, axes = plt.subplots(1, 2, figsize=(14,5))
+    
+    # Count the number of occurrences of each clast type
+    # within each risk category (Low, Medium, High).
+    
+    clasttype_count = (
+        rock_slopes
+        .groupby(['Risk', 'Clast Type'])
+        .size()
+        .unstack(fill_value=0)
+    )
+
+    # Generate the clast type frequency bar chart
+    clasttype_count.plot(
+        kind='bar',
+        ax=axes[0]
+    )
+
+    axes[0].set_title("Clast Type Frequency by Risk Level")
+    axes[0].set_xlabel("Risk Level")
+    axes[0].set_ylabel("Number of Slopes")
+
+    # Count the number of occurrences of each clast size
+    # within each risk category
+    
+    clastsize_count = (
+        rock_slopes
+        .groupby(['Risk', 'Clast Size (cy)'])
+        .size()
+        .unstack(fill_value=0)
+    )
+
+    # Generate the clast size frequency bar chart.
+    clastsize_count.plot(
+        kind='bar',
+        ax=axes[1]
+    )
+
+    axes[1].set_title("Clast Size Frequency by Risk Level")
+    axes[1].set_xlabel("Risk Level")
+    axes[1].set_ylabel("Number of Slopes")
+
+    # Adjust spacing so labels and titles do not overlap.
+    plt.tight_layout()
+
+    # Save the figure as a PNG so it can be referenced directly in the README.
+    plt.savefig(
+        "results_for_question_1.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
 
     return summary_table
 
