@@ -235,19 +235,6 @@ Table 6: Number of Clast Types Based on Risk
 
 Table 6 showcases the number of clast types present within each Risk classification group. Apart from the Spheroidal clast type being the most common between the risk groups, it's also revealed that the Cylindrical clast type is the least common clast type throughout all of the risk groups making that clast type the least frequent clast type in the Staunton area. This table also reveals that low risk rock-slopes provide the most amount of clast types.
 
-<p align="center">
-<img width="900" alt="Clast Type Results"
-src="results_for_question_1(1).png" /><br>
-<b>Figure 2: Clast Type Frequency by Risk Level</b>
-</p>
-
-<p align="center">
-<img width="900" alt="Clast Size Results"
-src="results_for_question_1(2).png" /><br>
-<b>Figure 3: Clast Size Frequency by Risk Level</b>
-</p>
-
-
 <div align = "center">
 Table 7: Most Common Clast Sizes Based on Risk
 
