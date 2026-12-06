@@ -18,13 +18,17 @@ def importData():
 
 "Qualitative Analysis"
 
-def clastTypes(rock_slopes):
+def commonCharacteristicsTable(rock_slopes):
+
+    #------------------------
+    #clast types count
+    #------------------------
     """"
     The groupby function takes the Risk column from the dataset and generates groups based on
     risk classification
 
     The aggregate function calculates a summary statistic from each data group, in this case,
-     summary statistic is common clast type
+    summary statistic is common clast type
 
     The lambda function executes the operation without having to define a new function relating
     clast types to risk groups
@@ -32,26 +36,19 @@ def clastTypes(rock_slopes):
     The mode function selects the element that appears the most and the [0] returns the mode as
     a single value
     """
-    rock_slopes = rock_slopes[rock_slopes['Risk'] != 'Risk']
+    rock_slopes = rock_slopes[rock_slopes['Risk'] != 'Risk'].copy()
     types_result = rock_slopes.groupby('Risk').agg(common_type =("Clast Type", lambda x: x.mode()[0]))
+    
     print("Common Clast Types:")
     print(types_result, '\n')
 
     clasttype_count = rock_slopes.groupby(['Risk', 'Clast Type']).size().unstack(fill_value=0)
     print(clasttype_count)
-    clasttype_count.plot(kind='bar', figsize=(8,5))
+    #clasttype_count.plot(kind='bar', figsize=(8,5))
 
-    plt.title("Clast Type Frequency based on Risk Level")
-    plt.xlabel("Risk Level")
-    plt.ylabel("Number of slopes")
-    plt.legend(title = 'Clast Type')
-    plt.tight_layout()
-    plt.show()
-    
-    return types_result
-
-
-def clastSizes(rock_slopes):
+    #------------------------
+    #clast size count
+    #------------------------
     """
     The method to determine most common clast sizes was done in a similar fashion to determine most common
     clast types
@@ -70,87 +67,20 @@ def clastSizes(rock_slopes):
     size_result = rock_slopes.groupby('Risk').agg(common_size = ("Clast Size (cy)", lambda x: x.dropna().mode().iloc[0] if not x.dropna().mode().empty else None))
     print("Common Clast Sizes")
     print(size_result, '\n')
-
     clastsize_count = rock_slopes.groupby(['Risk', 'Clast Size (cy)']).size().unstack(fill_value=0)
-    clastsize_count.plot(kind='bar', figsize =(10,5))
+    #clastsize_count.plot(kind='bar', figsize =(10,5))
 
-    plt.title("Clast Size frequency based on Risk Level")
-    plt.xlabel("Risk Level")
-    plt.ylabel("Number of slopes")
-    plt.legend(title = 'Clast Size (cy)')
-    plt.tight_layout()
-    plt.show()
+    #-----------------------
+    #combine tables
+    #-----------------------
 
-    return size_result
-
-def commonCharacteristicsTable(rock_slopes):
-    types_results = clastTypes(rock_slopes)
-    size_result = clastSizes(rock_slopes)
-
-    summary_table = types_results.join(size_result)
+    summary_table = types_result.join(size_result)
 
     print(summary_table, '\n')
 
-    # -------------------------
-    # Q1 Visual
-    # -------------------------
-    # Create a figure with two side-by-side plots. 
-    # Left plot is frequency of clast types for each risk category
-    # Right plot is frequency of clast sizes for each risk category.
     
-    fig, axes = plt.subplots(1, 2, figsize=(14,5))
-    
-    # Count the number of occurrences of each clast type
-    # within each risk category (Low, Medium, High).
-    
-    clasttype_count = (
-        rock_slopes
-        .groupby(['Risk', 'Clast Type'])
-        .size()
-        .unstack(fill_value=0)
-    )
 
-    # Generate the clast type frequency bar chart
-    clasttype_count.plot(
-        kind='bar',
-        ax=axes[0]
-    )
-
-    axes[0].set_title("Clast Type Frequency by Risk Level")
-    axes[0].set_xlabel("Risk Level")
-    axes[0].set_ylabel("Number of Slopes")
-
-    # Count the number of occurrences of each clast size
-    # within each risk category
-    
-    clastsize_count = (
-        rock_slopes
-        .groupby(['Risk', 'Clast Size (cy)'])
-        .size()
-        .unstack(fill_value=0)
-    )
-
-    # Generate the clast size frequency bar chart.
-    clastsize_count.plot(
-        kind='bar',
-        ax=axes[1]
-    )
-
-    axes[1].set_title("Clast Size Frequency by Risk Level")
-    axes[1].set_xlabel("Risk Level")
-    axes[1].set_ylabel("Number of Slopes")
-
-    # Adjust spacing so labels and titles do not overlap.
-    plt.tight_layout()
-
-    # Save the figure as a PNG so it can be referenced directly in the README.
-    plt.savefig(
-        "results_for_question_1.png",
-        dpi=300,
-        bbox_inches="tight"
-    )
-
-    return summary_table
+    return clasttype_count, clastsize_count
 
 """
 ordinalRegression
@@ -387,7 +317,42 @@ def monteCarlo(risk_summary, chi2_observed):
     
     return simulated_chi2, p_value
 
-def gui(residuals_df, simulated_chi2, chi2_observed, monte_p, ordinal_predictors, ordinal_means, ordinal_stds, ordinal_slopes, ordinal_results):
+def gui(residuals_df, simulated_chi2, chi2_observed, monte_p, ordinal_predictors, ordinal_means, ordinal_stds, ordinal_slopes, ordinal_results, clast_type_count, clast_size_count):
+
+
+    # -------------------------
+    # Q1 Visual
+    # -------------------------
+    # Create a figure with two side-by-side plots. 
+    # Left plot is frequency of clast types for each risk category
+    # Right plot is frequency of clast sizes for each risk category.
+    
+    fig, count_axes = plt.subplots(1, 2, figsize=(16,8))
+
+    # Generate the clast type frequency bar chart
+    clast_type_count.plot(
+        kind='bar',
+       ax=count_axes[0]
+    )
+
+    count_axes[0].set_title("Clast Type Frequency by Risk Level")
+    count_axes[0].set_xlabel("Risk Level")
+    count_axes[0].set_ylabel("Number of Slopes")
+
+
+
+    # Generate the clast size frequency bar chart.
+    clast_size_count.plot(
+        kind='bar',
+        ax=count_axes[1]
+    )
+
+    count_axes[1].set_title("Clast Size Frequency by Risk Level")
+    count_axes[1].set_xlabel("Risk Level")
+    count_axes[1].set_ylabel("Number of Slopes")
+
+    # Adjust spacing so labels and titles do not overlap.
+    plt.tight_layout()
 
     #-----------------------------
     # CHI-SQUARE AND MONTE CARLO
@@ -529,11 +494,12 @@ def gui(residuals_df, simulated_chi2, chi2_observed, monte_p, ordinal_predictors
 
 def main():
     rock_slopes = importData()
-    commonCharacteristicsTable(rock_slopes)
+    clast_data = commonCharacteristicsTable(rock_slopes)
     ordinal_data = ordinalRegression(rock_slopes)
     chi_data = chiSquared(rock_slopes)
     monte_carlo_data = monteCarlo(chi_data[0], chi_data[2])
-    gui(chi_data[1], monte_carlo_data[0], chi_data[2], monte_carlo_data[1], ordinal_data[0], ordinal_data[1], ordinal_data[2], ordinal_data[3], ordinal_data[4])
+    gui(chi_data[1], monte_carlo_data[0], chi_data[2], monte_carlo_data[1], ordinal_data[0], ordinal_data[1], ordinal_data[2], ordinal_data[3], ordinal_data[4], clast_data[0], clast_data[1])
+    return
 
 if __name__ == "__main__":
     main()
