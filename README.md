@@ -223,16 +223,6 @@ Table 5 shows the most common clast type based on the risk of a rock slope. It w
 are the most common. This reveals that this clast type is the most common clast type throughout the entire Staunton area.
 
 <div align = "center">
-| Clast Type | Discoidal | Spheroidal | Cylindrical |
-|:---:|:---:|:---:|:---:|
-| Risk |:---:|:---:|:---:|
-| High | 21 | 28 | 0 |
-| Medium | 50 | 73 | 2 |
-| Low | 74 | 75 | 3 |
-</div>
-
-
-<div align = "center">
 Table 6: Most Common Clast Sizes Based on Risk
 
 | Risk Type | Clast Size (cy) |
