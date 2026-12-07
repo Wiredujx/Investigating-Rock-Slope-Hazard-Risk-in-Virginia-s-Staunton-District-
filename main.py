@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 import seaborn as sns
 import matplotlib.pyplot as plt
-from scipy.stats import chi2_contingency, random_table
+from scipy.stats import chi2_contingency, random_table, MonteCarloMethod
 
 from statsmodels.miscmodels.ordinal_model import OrderedModel
 
@@ -301,6 +301,14 @@ def monteCarlo(risk_summary, chi2_observed):
 
     #monte carlo p-value
     p_value = (1+np.sum(simulated_chi2 >= chi2_observed))/(n_simulations+1)
+
+    #this is the non manual method
+    #modern_method = MonteCarloMethod(n_resamples=n_simulations, rng=42)
+    #res = chi2_contingency(risk_summary, correction=False, method=modern_method)
+    #print("modern version")
+    #print(f"Chi2 Statistic: {res.statistic:.4f}")
+    #print(f"Monte Carlo p-value: {res.pvalue:.4f}")
+
 
     print("\n\n\n Monte Carlo test. \n\n")
     print("Observed chi2: ", chi2_observed)
