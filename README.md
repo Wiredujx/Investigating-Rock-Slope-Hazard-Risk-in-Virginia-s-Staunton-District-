@@ -376,4 +376,4 @@ The results of the chi-square test found a statistically significant association
 
 However, approximately 36% of the expected cell frequencies were below five. This violates an important assumption of the chi-square test. A Monte Carlo simulation provides additional support for the finding, with a p-value of 0.0169. This is still below the 0.05 significant level.
 
-With these findings, county location appears to be an important factor with the distribution of rock slope hazards in the Staunton District.
+A limitation of the chi-squared test is that while it shows that there is a correlation, it does not show what drives the correlation. However, county location appears to be an important factor with the distribution of rock slope hazards in the Staunton District. This is useful for determining the next steps for building a more accurate model for determining risk classifications in rock slopes. Future statistical analysis should take county locations into account to improve accuracy.
