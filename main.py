@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 import seaborn as sns
 import matplotlib.pyplot as plt
-from scipy.stats import chi2_contingency, random_table
+from scipy.stats import chi2_contingency, random_table, MonteCarloMethod
 
 from statsmodels.miscmodels.ordinal_model import OrderedModel
 
