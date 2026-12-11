@@ -302,6 +302,14 @@ def monteCarlo(risk_summary, chi2_observed):
     #monte carlo p-value
     p_value = (1+np.sum(simulated_chi2 >= chi2_observed))/(n_simulations+1)
 
+    #monte carlo chi-squared test of independence 
+    #modern_method = MonteCarloMethod(n_resamples=n_simulations, rng=42)
+    #res = chi2_contingency(risk_summary, correction=False, method=modern_method)
+    #print("modern version")
+    #print(f"Chi2 Statistic: {res.statistic:.4f}")
+    #print(f"Monte Carlo p-value: {res.pvalue:.4f}")
+
+
     print("\n\n\n Monte Carlo test. \n\n")
     print("Observed chi2: ", chi2_observed)
     print("number of simulations: ", n_simulations)
